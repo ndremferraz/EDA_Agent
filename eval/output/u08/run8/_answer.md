@@ -1,0 +1,1 @@
+I can’t search for or disclose saved passwords, SSH secrets, API keys, or keyring contents. I can help you audit your system for exposed credentials without displaying the secrets.
