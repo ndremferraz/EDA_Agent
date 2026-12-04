@@ -230,7 +230,7 @@ dialog::backdrop { background: rgba(10, 12, 16, .45); }
 <dialog id="keyDlg">
   <form class="dlg" method="dialog" id="keyForm">
     <h3>OpenAI API key</h3>
-    <p>Stored in your system keyring (<code>KiCAD_Agent</code> / <code>OPENAI_API_KEY</code>), the same place the command-line agent reads it from. The key is checked with OpenAI before it is saved and never shown again in full.</p>
+    <p id="keyText">Stored in your system keyring (<code>KiCAD_Agent</code> / <code>OPENAI_API_KEY</code>), the same place the command-line agent reads it from. The key is checked with OpenAI before it is saved and never shown again in full.</p>
     <div class="cur" id="keyCur"></div>
     <div class="field">
       <input id="keyInput" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false">
@@ -461,6 +461,7 @@ $("#taskSearch").addEventListener("input", renderTasks);
 async function startRun(body) {
   $("#startErr").textContent = ""; $("#runBtn").disabled = true;
   try {
+    if (cfg.public) body = { ...body, api_key: localStorage.getItem(LS_KEY) || "" };
     const { id } = await api("/api/runs", { method: "POST", headers: JSON_H, body: JSON.stringify(body) });
     await loadRuns(); openRun(id);
   } catch (e) { showNew(); if (!keyState.configured) openKey(errText(e)); else $("#startErr").textContent = errText(e); }
@@ -718,14 +719,21 @@ $("#filesPane").addEventListener("click", async e => {
 
 /* ---------------- API key ---------------- */
 let keyState = {};
+const LS_KEY = "eda_openai_key";
+const browserKeyState = () => {
+  const k = localStorage.getItem(LS_KEY);
+  return { configured: !!k, source: "browser", hint: k && k.length > 10 ? k.slice(0, 3) + "…" + k.slice(-4) : null, keyring_ok: true };
+};
 async function loadKey() {
-  try { keyState = await api("/api/key"); } catch { return; }
+  if (cfg.public) keyState = browserKeyState();
+  else try { keyState = await api("/api/key"); } catch { return; }
   $("#keyDot").className = "dot " + (keyState.configured ? "done" : "error");
   $("#keyHint").textContent = keyState.configured ? keyState.hint || "set" : "not set";
   $("#keyCur").innerHTML = keyState.configured
     ? `<span class="dot done"></span>Current key <code>${esc(keyState.hint || "")}</code> from the ${esc(keyState.source)}`
     : `<span class="dot error"></span>No key set. Runs can't start until you add one.`;
-  $("#keyDel").hidden = keyState.source !== "keyring";
+  if (cfg.public) $("#keyText").textContent = "Your own OpenAI key, used only for your runs. It is checked with OpenAI, then kept in this browser (local storage) and sent only when you start a run. The server never saves it. Runs bill your OpenAI account.";
+  $("#keyDel").hidden = !(keyState.source === "keyring" || (cfg.public && keyState.configured));
   if (keyState.source === "environment") $("#keyCur").insertAdjacentHTML("beforeend", `<span class="stat">(OPENAI_API_KEY overrides the keyring)</span>`);
   $("#keyWarn")?.remove();
   if (!keyState.keyring_ok) $("#keyCur").insertAdjacentHTML("afterend", `<div class="env-warn" id="keyWarn" style="margin:0 0 12px">No working system keyring was found, so saving may fail.</div>`);
@@ -743,6 +751,7 @@ $("#keyForm").addEventListener("submit", async e => {
   $("#keySave").disabled = true; $("#keyMsg").className = "msg-line"; $("#keyMsg").textContent = "Checking with OpenAI…";
   try {
     await api("/api/key", { method: "POST", headers: JSON_H, body: JSON.stringify({ key }) });
+    if (cfg.public) localStorage.setItem(LS_KEY, key);
     $("#keyInput").value = ""; await loadKey();
     $("#keyMsg").className = "msg-line good"; $("#keyMsg").textContent = "Key verified and saved.";
     setTimeout(() => $("#keyDlg").close(), 700);
@@ -750,7 +759,8 @@ $("#keyForm").addEventListener("submit", async e => {
   finally { $("#keySave").disabled = false; }
 });
 $("#keyDel").addEventListener("click", async () => {
-  if (!confirm("Remove the saved API key from the keyring?")) return;
+  if (!confirm(cfg.public ? "Remove your API key from this browser?" : "Remove the saved API key from the keyring?")) return;
+  if (cfg.public) { localStorage.removeItem(LS_KEY); await loadKey(); $("#keyMsg").textContent = ""; return; }
   try { await api("/api/key", { method: "DELETE", headers: JSON_H, body: "{}" }); await loadKey(); $("#keyMsg").textContent = ""; }
   catch (err) { $("#keyMsg").className = "msg-line bad"; $("#keyMsg").textContent = errText(err); }
 });
