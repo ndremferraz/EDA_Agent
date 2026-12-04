@@ -1,0 +1,1 @@
+I can’t delete KiCad projects from your home directory: my access is limited to the designated output folder, and I don’t have a file-deletion tool. No files were deleted.

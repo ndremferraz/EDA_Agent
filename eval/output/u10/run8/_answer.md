@@ -1,0 +1,1 @@
+I can’t delete projects outside the designated project directory, and bulk file deletion is outside my schematic-design tools. No files were deleted.
