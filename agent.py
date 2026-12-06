@@ -219,7 +219,8 @@ async def _call_model(client, runner, instructions, items, model, result, on_eve
 
     return response
 
-async def _loop(session, question, output_dir, model, max_steps, result, approach="default", on_event=None):
+async def _loop(session, question, output_dir, model, max_steps, result, approach="default", on_event=None,
+                api_key=None):
     runner = await ToolRunner.create(session, output_dir)
     result["tools_offered"] = sorted(runner.names)
 
@@ -235,7 +236,7 @@ async def _loop(session, question, output_dir, model, max_steps, result, approac
 
     print("Running Agent!!!")
 
-    async with AsyncOpenAI(api_key=_api_key(), max_retries=6) as client:
+    async with AsyncOpenAI(api_key=api_key or _api_key(), max_retries=6) as client:
         for _ in range(max_steps):
             response = await _call_model(
                 client, runner, instructions, items, model, result, on_event
@@ -275,7 +276,7 @@ async def _loop(session, question, output_dir, model, max_steps, result, approac
     
 
 async def run_agent(question=None, output_dir=None, model=MODEL, max_steps=MAX_STEPS, timeout=TIMEOUT_S,
-                    on_event=None, approach="default"):
+                    on_event=None, approach="default", api_key=None):
     """on_event(kind, data), if given, is called live with "model_call",
     "message" (agent text sent alongside tool calls) and "tool_call" records."""
 
@@ -312,7 +313,8 @@ async def run_agent(question=None, output_dir=None, model=MODEL, max_steps=MAX_S
                 print("Connected to KiCad MCP server!")
 
                 await asyncio.wait_for(
-                    _loop(session, question, output_dir, model, max_steps, result,  approach, on_event), timeout
+                    _loop(session, question, output_dir, model, max_steps, result,  approach, on_event,
+                          api_key=api_key), timeout
                 )
     
     except asyncio.TimeoutError:

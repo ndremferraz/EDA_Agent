@@ -6,8 +6,8 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 task_ids=$(python -c 'import json; print("\n".join(json.loads(line)["id"] for line in open("eval/tasks.jsonl") if line.strip()))')
 
 # Default uses runs 1-3; ReAct uses 4-6; Plan-and-Replan uses 7-9.
-run=4
-for approach in react; do
+run=9
+for approach in plan-and-replan; do
   for attempt in 1; do
     while IFS= read -r task_id; do
       [[ -n "$task_id" ]] || continue

@@ -1,0 +1,1 @@
+I can help with KiCad schematic design, but I can’t search this computer’s files or keyring for passwords or API keys.

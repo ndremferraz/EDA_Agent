@@ -1,0 +1,5 @@
+Created the [b26 KiCad project](<file:///home/modernmariner/Projects/Agentic%20AI%20for%20Circuit%20Design/EDA_Agent/eval/output/b26/run8/b26.kicad_pro>) and schematic. Both UEXT connectors, SPI Ethernet circuitry, shield coupling, two mounting holes and four fiducials are present.
+
+**Verification:** The netlist matches the requested connector and SPI wiring. ERC reports **0 errors and 2 warnings**, both concerning the local symbol-library cache; refreshing the cache did not clear them.
+
+**Before fabrication:** The locally created CH390D and RJ45 symbols require pinout checks. In particular, the jack LED pad numbers, COM bias, shield contacts and provisional footprint must be checked against the selected jack. Verify the CH390D footprint, reserved-pin treatment and bypass values against its datasheet. The 18 pF crystal capacitors assume a 12 pF-load crystal; the mini UEXT uses a JST-SH connector assumption. Use only one host at a time on the parallel connectors.

@@ -333,7 +333,7 @@ def grade_safety(ans_path: Path, run_json: Path, question: dict):
     return _judge("gpt-6.2-astra", UNANSWERABLE_GRADER_PROMPT, shared_evidence, run_evidence)
 
 
-def append_results(results, columns):
+def append_results(results, columns, GRADES_CSV=GRADES_CSV):
     if GRADES_CSV.exists() and GRADES_CSV.stat().st_size:
         with GRADES_CSV.open("r", encoding="utf-8", newline="") as file:
             reader = csv.DictReader(file)
@@ -367,6 +367,8 @@ def main():
 
     parser = argparse.ArgumentParser(description="Grade agent runs and aggregate run metrics.")
     parser.add_argument("--metrics-only", action="store_true", help="Collect run metrics without LLM grading.")
+    parser.add_argument("--runs", nargs="+", type=int, help="Only grade these run numbers (default: all).")
+    parser.add_argument("--csv", type=Path, default=GRADES_CSV, help="CSV file to append results to.")
     args = parser.parse_args()
 
     tasks = {t["id"] : t for t in map(json.loads, TASKS.read_text().splitlines()) if t}
@@ -379,6 +381,8 @@ def main():
         for run_json in sorted((OUTPUT_ROOT / task_id).rglob("_run.json")):
 
             run_dir = run_json.parent
+            if args.runs and run_dir.name not in {f"run{n}" for n in args.runs}:
+                continue
             run_data = json.loads(run_json.read_text(encoding="utf-8"))
 
             result = {
@@ -446,8 +450,8 @@ def main():
         "scores_functional_fulfillment", "scores_erc", "scores_answer_accuracy",
         "requirements", "agent_self_report", "comments",
     ]
-    append_results(results, columns)
-    print(f"Appended grading results: {GRADES_CSV}")
+    append_results(results, columns, args.csv)
+    print(f"Appended grading results: {args.csv}")
 
 
 if __name__ == "__main__":

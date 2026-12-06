@@ -1,0 +1,1774 @@
+{
+ "question": "Create a new KiCad project named b36 in the project directory and draw its schematic for the following request.\n\nBuild a 3 A TPS5430DDA buck-regulator module for a 5.5-36 V barrel-jack input. Include a polyfuse, AO3401A P-channel reverse-polarity protection with a 5.6 V gate clamp, a 47 uH inductor, SS34 catch diode, bootstrap capacitor and input/output filtering. Enable is left at its normal default; there is no MCU. A two-pin screw terminal is ordered GND, output.\nUse four separate, mutually exclusive solder bridges to select nominal 12 V, 3.3 V, 5 V or 1.8 V through feedback-divider lower legs. Calculate suitable divider values using a 10k upper resistor. Include an input-powered status LED controlled by an MMBT3904 sensing the feedback node, an input-supply test pad, four unplated M2 holes and an open-hardware logo. Use the supplied barrel-jack and inductor footprints.\nLocal dependencies: Use the project-local footprint library in lib/ under the project directory (footprints.pretty); use standard KiCad libraries for everything else.",
+ "output_dir": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9",
+ "model": "gpt-6.1-terra",
+ "answer": "Created the [b36 KiCad schematic](<file:///home/modernmariner/Projects/Agentic%20AI%20for%20Circuit%20Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch>) with the requested power stage, selectable feedback legs, indicator, connectors, test pad, holes and logo. ERC reports **0 violations**.\n\nThe 10 k\u03a9 upper divider uses lower legs of 1.13 k\u03a9, 5.90 k\u03a9, 3.24 k\u03a9 and 21.3 k\u03a9 for nominal 12 V, 3.3 V, 5 V and 1.8 V respectively. **Close exactly one bridge before applying power.**\n\n**This is not yet a validated 36 V / 3 A build:**\n- The specified AO3401A is rated 30 V VDS and can be overstressed during a 36 V reverse-polarity or short-circuit fault.\n- The supplied jack footprint describes a 2.5 A connector. F1 is a footprint placeholder; a suitably rated polyfuse still needs selection.\n- Verify the jack pinout, inductor saturation, diode transients, thermal performance and loop stability. The low-current indicator\u2019s visibility also needs checking.\n\nThe input is assumed center-positive. As a buck converter, it cannot produce 12 V from a 5.5 V input.",
+ "schematic": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+ "stop_reason": "done",
+ "error": null,
+ "turns": 34,
+ "input_tokens": 1477066,
+ "cached_input_tokens": 1421535,
+ "output_tokens": 11478,
+ "seconds": 371.22,
+ "tool_calls": [
+  {
+   "name": "list_project_files",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [\"lib/footprints.pretty/DC-005-5A-2.0-SMT.kicad_mod\", \"lib/footprints.pretty/L_Sunlord_MWSA1004S_10x11.5x4mm.kicad_mod\", \"lib/footprints.pretty/ToolingHole_1.152mm.kicad_mod\"]}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "TPS5430",
+    "limit": 20
+   },
+   "is_error": false,
+   "seconds": 13.95,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 3 symbols matching \\\"TPS5430\\\":\\n\\nRegulator_Switching:TPS54302 | 3A, 4.5 to 28V Input, EMI Friendly integrated switch synchronous step-down regulator, pulse-skipping, SOT-23-6\\nRegulator_Switching:TPS54308 | 3A, 4.5 to 28V Input, EMI Friendly integrated switch synchronous step-down regulator, continuous-conduction, SOT-23-6\\nRegulator_Switching:TPS5430DDA | 3A, Step Down Swift Converter, Adjustable Output Voltage, 5.5-36V Input Voltage, PowerSO-8\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "AO3401A",
+    "limit": 20
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 1 symbols matching \\\"AO3401A\\\":\\n\\nTransistor_FET:AO3401A | -4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "MMBT3904",
+    "limit": 20
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 1 symbols matching \\\"MMBT3904\\\":\\n\\nTransistor_BJT:MMBT3904 | 0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "SS34",
+    "limit": 20
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 1 symbols matching \\\"SS34\\\":\\n\\nDiode:SS34 | 40V 3A Schottky Diode, SMA\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "OSHW",
+    "limit": 20
+   },
+   "is_error": false,
+   "seconds": 0.04,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 20 matching footprints:\\nSymbol:OSHW-Logo2_36.5x30mm_Copper\\nSymbol:OSHW-Logo2_36.5x30mm_SilkScreen\\nSymbol:OSHW-Symbol_33.5x30mm_SilkScreen\\nSymbol:OSHW-Symbol_8.9x8mm_SilkScreen\\nSymbol:OSHW-Logo_7.5x8mm_Copper\\nSymbol:OSHW-Logo2_9.8x8mm_Copper\\nSymbol:OSHW-Logo_38.1x40mm_Copper\\nSymbol:OSHW-Logo2_48.7x40mm_Copper\\nSymbol:OSHW-Symbol_6.7x6mm_Copper\\nSymbol:OSHW-Logo_38.1x40mm_SilkScreen\\nSymbol:OSHW-Symbol_22.3x20mm_SilkScreen\\nSymbol:OSHW-Logo2_48.7x40mm_SilkScreen\\nSymbol:OSHW-Logo2_7.3x6mm_Copper\\nSymbol:OSHW-Logo_19x20mm_Copper\\nSymbol:OSHW-Logo_19x20mm_SilkScreen\\nSymbol:OSHW-Logo2_14.6x12mm_SilkScreen\\nSymbol:OSHW-Symbol_44.5x40mm_SilkScreen\\nSymbol:OSHW-Logo_5.7x6mm_SilkScreen\\nSymbol:OSHW-Logo_28.5x30mm_Copper\\nSymbol:OSHW-Symbol_6.7x6mm_SilkScreen\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "create_project",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9",
+    "name": "b36"
+   },
+   "is_error": false,
+   "seconds": 0.06,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"message\\\": \\\"Created project: b36\\\",\\n  \\\"project\\\": {\\n    \\\"name\\\": \\\"b36\\\",\\n    \\\"path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_pro\\\",\\n    \\\"boardPath\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_pcb\\\",\\n    \\\"schematicPath\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch\\\"\\n  },\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false,\\n  \\\"sessionBackend\\\": \\\"swig\\\"\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "read_project_file",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/lib/footprints.pretty/DC-005-5A-2.0-SMT.kicad_mod"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": \"(footprint \\\"DC-005-5A-2.0-SMT\\\" (version 20210623) (generator pcbnew) (layer \\\"F.Cu\\\")\\n  (tedit 60F0A6D1)\\n  (descr \\\"XKB Barrel Jack Connector, 2.5A, 2.0mm pin, 2.1mm/5.5mm plug, DC-005-5A-2.0-SMT-1, https://datasheet.lcsc.com/szlcsc/1810291122_XKB-Connectivity-DC-005-5A-2-0-SMT_C319134.pdf\\\")\\n  (tags \\\"SMT XKB barrel jack 2.5A 2.1mm 2.0mm connector power\\\")\\n  (fp_text reference \\\"J**\\\" (at 0 0) (layer \\\"F.SilkS\\\")\\n    (effects (font (size 1.27 1.27) (thickness 0.254)))\\n    (tstamp 00000000-0000-0000-0000-000000000000)\\n  )\\n  (fp_text value \\\"DC0055A20SMT\\\" (at 0 0) (layer \\\"F.SilkS\\\") hide\\n    (effects (font (size 1.27 1.27) (thickness 0.254)))\\n    (tstamp 00000000-0000-0000-0000-000000000000)\\n  )\\n  (fp_text user \\\"${REFERENCE}\\\" (at 0 0) (layer \\\"F.Fab\\\")\\n    (effects (font (size 1.27 1.27) (thickness 0.254)))\\n    (tstamp 00000000-0000-0000-0000-000000000000)\\n  )\\n  (fp_line (start 6.1 -4.5) (end 7.4 -4.5) (layer \\\"F.SilkS\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -0.4 4.5) (end 1.6 4.5) (layer \\\"F.SilkS\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -7.4 -4.5) (end -7.4 4.5) (layer \\\"F.SilkS\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -4.9 -4.5) (end -7.4 -4.5) (layer \\\"F.SilkS\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -7.4 4.5) (end -4.9 4.5) (layer \\\"F.SilkS\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 7.4 4.5) (end 6.1 4.5) (layer \\\"F.SilkS\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -0.4 -4.5) (end 1.6 -4.5) (layer \\\"F.SilkS\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 7.4 -4.5) (end 7.4 4.5) (layer \\\"F.SilkS\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -4.15 3) (end 0.65 3) (layer \\\"F.SilkS\\\") (width 0.12) (tstamp 279a0832-223a-4b5c-b49f-a2abe9903657))\\n  (fp_line (start -4.15 4.56) (end -4.15 -4.56) (layer \\\"F.SilkS\\\") (width 0.12) (tstamp 72b4e558-d08b-4f07-bca7-14b5023ff1d9))\\n  (fp_line (start -4.15 -3) (end 0.65 -3) (layer \\\"F.SilkS\\\") (width 0.12) (tstamp cf4c0c31-3eec-4f17-ae96-be26913c9fb2))\\n  (fp_arc (start 0.65 0) (end 0.65 3) (angle -180) (layer \\\"F.SilkS\\\") (width 0.12) (tstamp d7d39df9-2dfb-4da5-b850-5981d217de97))\\n  (fp_line (start -7.9 -7.4) (end 7.9 -7.4) (layer \\\"F.CrtYd\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -7.9 7.4) (end -7.9 -7.4) (layer \\\"F.CrtYd\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 7.9 7.4) (end -7.9 7.4) (layer \\\"F.CrtYd\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 7.9 -7.4) (end 7.9 7.4) (layer \\\"F.CrtYd\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 7.4 -4.5) (end 7.4 4.5) (layer \\\"F.Fab\\\") (width 0.2) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -7.4 -4.5) (end 7.4 -4.5) (layer \\\"F.Fab\\\") (width 0.2) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 7.4 4.5) (end -7.4 4.5) (layer \\\"F.Fab\\\") (width 0.2) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -7.4 4.5) (end -7.4 -4.5) (layer \\\"F.Fab\\\") (width 0.2) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (pad \\\"1\\\" smd rect (at -2.4 -5.7 90) (size 2.4 2.8) (layers \\\"F.Cu\\\" \\\"F.Paste\\\" \\\"F.Mask\\\") (tstamp 00000000-0000-0000-0000-000000000000))\\n  (pad \\\"1\\\" smd rect (at 3.7 -5.7 90) (size 2.4 2.8) (layers \\\"F.Cu\\\" \\\"F.Paste\\\" \\\"F.Mask\\\") (tstamp 00000000-0000-0000-0000-000000000000))\\n  (pad \\\"2\\\" smd rect (at -2.4 5.7 90) (size 2.4 2.8) (layers \\\"F.Cu\\\" \\\"F.Paste\\\" \\\"F.Mask\\\") (tstamp 00000000-0000-0000-0000-000000000000))\\n  (pad \\\"3\\\" smd rect (at 3.7 5.7 90) (size 2.4 2.8) (layers \\\"F.Cu\\\" \\\"F.Paste\\\" \\\"F.Mask\\\") (tstamp 00000000-0000-0000-0000-000000000000))\\n  (pad \\\"MH1\\\" np_thru_hole circle (at"
+  },
+  {
+   "name": "read_project_file",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/lib/footprints.pretty/L_Sunlord_MWSA1004S_10x11.5x4mm.kicad_mod"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": \"(footprint \\\"L_Sunlord_MWSA1004S_10x11.5x4mm\\\" (version 20210623) (generator pcbnew) (layer \\\"F.Cu\\\")\\n  (tedit 60F0A6F4)\\n  (descr \\\"Inductor, Sunlord, MWSA series, MWSA1004S-470MT, SMD_10x11.5x4.0mm, 47uH \\u00b120% 3.3A 145m\\u03a9 SMD,10x11.5x4.0mm Power Inductors RoHS, https://datasheet.lcsc.com/szlcsc/1912111437_Sunlord-MWSA1004S-470MT_C408491.pdf\\\")\\n  (tags \\\"inductor sunlord mwsa smd\\\")\\n  (attr smd)\\n  (fp_text reference \\\"REF**\\\" (at 0 -6.25) (layer \\\"F.SilkS\\\")\\n    (effects (font (size 1 1) (thickness 0.15)))\\n    (tstamp 00000000-0000-0000-0000-000000000000)\\n  )\\n  (fp_text value \\\"L_Sunlord_MWSA1004S_10x11.5x4mm\\\" (at 0 6.5) (layer \\\"F.Fab\\\")\\n    (effects (font (size 1 1) (thickness 0.15)))\\n    (tstamp 00000000-0000-0000-0000-000000000000)\\n  )\\n  (fp_text user \\\"${REFERENCE}\\\" (at 0 0) (layer \\\"F.Fab\\\")\\n    (effects (font (size 1 1) (thickness 0.15)))\\n    (tstamp 00000000-0000-0000-0000-000000000000)\\n  )\\n  (fp_line (start -5.15 5.3) (end 5.15 5.3) (layer \\\"F.SilkS\\\") (width 0.12) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -5.15 -5.3) (end 5.15 -5.3) (layer \\\"F.SilkS\\\") (width 0.12) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 6.95 5.3) (end 6.95 -5.3) (layer \\\"F.CrtYd\\\") (width 0.05) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -6.95 5.3) (end 6.95 5.3) (layer \\\"F.CrtYd\\\") (width 0.05) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 6.95 -5.3) (end -6.95 -5.3) (layer \\\"F.CrtYd\\\") (width 0.05) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -6.95 -5.3) (end -6.95 5.3) (layer \\\"F.CrtYd\\\") (width 0.05) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -5.75 5) (end 5.75 5) (layer \\\"F.Fab\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 5.75 -5) (end -5.75 -5) (layer \\\"F.Fab\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start -5.75 -5) (end -5.75 5) (layer \\\"F.Fab\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (fp_line (start 5.75 5) (end 5.75 -5) (layer \\\"F.Fab\\\") (width 0.1) (tstamp 00000000-0000-0000-0000-000000000000))\\n  (pad \\\"1\\\" smd rect locked (at -4.75 0) (size 4.1 4.1) (layers \\\"F.Cu\\\" \\\"F.Paste\\\" \\\"F.Mask\\\" \\\"Eco2.User\\\") (tstamp 00000000-0000-0000-0000-000000000000))\\n  (pad \\\"2\\\" smd rect locked (at 4.75 0) (size 4.1 4.1) (layers \\\"F.Cu\\\" \\\"F.Paste\\\" \\\"F.Mask\\\") (tstamp 00000000-0000-0000-0000-000000000000))\\n  (model \\\"${KIPRJMOD}/lib/3dmodels/MWSA1004S-150MT.stp\\\"\\n    (offset (xyz 0 0 0))\\n    (scale (xyz 1 1 1))\\n    (rotate (xyz 0 0 0))\\n  )\\n)\\n\", \"truncated\": false}"
+  },
+  {
+   "name": "batch_list_symbol_pins",
+   "arguments": {
+    "symbols": [
+     "Regulator_Switching:TPS5430DDA",
+     "Transistor_FET:AO3401A",
+     "Transistor_BJT:MMBT3904",
+     "Diode:SS34",
+     "Connector:Barrel_Jack_Switch",
+     "Connector_Generic:Conn_01x02",
+     "Jumper:SolderJumper_2_Open",
+     "Mechanical:MountingHole",
+     "Mechanical:Logo_Open_Hardware_Large",
+     "Device:LED",
+     "Device:D_Zener",
+     "Device:Fuse_Polymer",
+     "Connector:TestPoint"
+    ],
+    "compact": false
+   },
+   "is_error": false,
+   "seconds": 0.21,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Regulator_Switching:TPS5430DDA \\u2014 9 pin(s) | body 27.94\\u00d717.78mm:\\n    Pin 1 (BOOT) \\u2014 type: input at (12.7,5.08) angle=180\\n    Pin 2 (NC) \\u2014 type: no_connect at (-10.16,2.54) angle=0\\n    Pin 3 (NC) \\u2014 type: no_connect at (-10.16,-2.54) angle=0\\n    Pin 4 (VSENSE) \\u2014 type: input at (12.7,-5.08) angle=180\\n    Pin 5 (EN) \\u2014 type: input at (-12.7,-5.08) angle=0\\n    Pin 6 (GND) \\u2014 type: power_in at (-2.54,-10.16) angle=90\\n    Pin 7 (VIN) \\u2014 type: power_in at (-12.7,5.08) angle=0\\n    Pin 8 (PH) \\u2014 type: output at (12.7,0) angle=180\\n    Pin 9 (GNDPAD) \\u2014 type: power_in at (0,-10.16) angle=90\\nTransistor_FET:AO3401A \\u2014 3 pin(s) | body 10.16\\u00d712.70mm:\\n    Pin 1 (G) \\u2014 type: input at (-5.08,0) angle=0\\n    Pin 2 (S) \\u2014 type: passive at (2.54,-5.08) angle=90\\n    Pin 3 (D) \\u2014 type: passive at (2.54,5.08) angle=270\\nTransistor_BJT:MMBT3904 \\u2014 3 pin(s) | body 10.16\\u00d712.70mm:\\n    Pin 1 (B) \\u2014 type: input at (-5.08,0) angle=0\\n    Pin 2 (E) \\u2014 type: passive at (2.54,-5.08) angle=90\\n    Pin 3 (C) \\u2014 type: passive at (2.54,5.08) angle=270\\nDiode:SS34 \\u2014 2 pin(s) | body 10.16\\u00d72.54mm:\\n    Pin 1 (K) \\u2014 type: passive at (-3.81,0) angle=0\\n    Pin 2 (A) \\u2014 type: passive at (3.81,0) angle=180\\nConnector:Barrel_Jack_Switch \\u2014 3 pin(s) | body 2.54\\u00d77.62mm:\\n    Pin 1 () \\u2014 type: passive at (7.62,2.54) angle=180\\n    Pin 2 () \\u2014 type: passive at (7.62,-2.54) angle=180\\n    Pin 3 () \\u2014 type: passive at (7.62,0) angle=180\\nConnector_Generic:Conn_01x02 \\u2014 2 pin(s) | body 2.54\\u00d75.08mm:\\n    Pin 1 (Pin_1) \\u2014 type: passive at (-5.08,0) angle=0\\n    Pin 2 (Pin_2) \\u2014 type: passive at (-5.08,-2.54) angle=0\\nJumper:SolderJumper_2_Open \\u2014 2 pin(s) | body 12.70\\u00d72.54mm:\\n    Pin 1 (A) \\u2014 type: passive at (-5.08,0) angle=0\\n    Pin 2 (B) \\u2014 type: passive at (5.08,0) angle=180\\nMechanical:MountingHole \\u2014 0 pin(s):\\nDevice:LED \\u2014 2 pin(s) | body 10.16\\u00d72.54mm:\\n    Pin 1 (K) \\u2014 type: passive at (-3.81,0) angle=0\\n    Pin 2 (A) \\u2014 type: passive at (3.81,0) angle=180\\nDevice:D_Zener \\u2014 2 pin(s) | body 10.16\\u00d72.54mm:\\n    Pin 1 (K) \\u2014 type: passive at (-3.81,0) angle=0\\n    Pin 2 (A) \\u2014 type: passive at (3.81,0) angle=180\\nConnector:TestPoint \\u2014 1 pin(s) | body 2.54\\u00d72.54mm:\\n    Pin 1 (1) \\u2014 type: passive at (0,0) angle=90\\n\\nErrors:\\n  Mechanical:Logo_Open_Hardware_Large: Symbol 'Mechanical:Logo_Open_Hardware_Large' not found\\n  Device:Fuse_Polymer: Symbol 'Device:Fuse_Polymer' not found\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "polyfuse",
+    "limit": 15
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 2 symbols matching \\\"polyfuse\\\":\\n\\nDevice:Polyfuse | Resettable fuse, polymeric positive temperature coefficient\\nDevice:Polyfuse_Small | Resettable fuse, polymeric positive temperature coefficient, small symbol\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "Logo_Open",
+    "limit": 15
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 2 symbols matching \\\"Logo_Open\\\":\\n\\nGraphic:Logo_Open_Hardware_Large | Open Hardware logo, large\\nGraphic:Logo_Open_Hardware_Small | Open Hardware logo, small\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_symbol_info",
+   "arguments": {
+    "symbol": "Regulator_Switching:TPS5430DDA"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Symbol: Regulator_Switching:TPS5430DDA\\nValue: TPS5430DDA\\nDescription: 3A, Step Down Swift Converter, Adjustable Output Voltage, 5.5-36V Input Voltage, PowerSO-8\\nFootprint: Package_SO:TI_SO-PowerPAD-8_ThermalVias\\nDatasheet: http://www.ti.com/lit/ds/symlink/tps5430.pdf\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_symbol_info",
+   "arguments": {
+    "symbol": "Connector:Barrel_Jack_Switch"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Symbol: Connector:Barrel_Jack_Switch\\nValue: Barrel_Jack_Switch\\nDescription: DC Barrel Jack with an internal switch\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "MountingHole_2.2mm_M2",
+    "limit": 10
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 10 matching footprints:\\nMountingHole:MountingHole_2.2mm_M2_Pad_TopBottom\\nMountingHole:MountingHole_2.2mm_M2_ISO14580_Pad_TopBottom\\nMountingHole:MountingHole_2.2mm_M2_DIN965_Pad\\nMountingHole:MountingHole_2.2mm_M2_ISO14580_Pad_TopOnly\\nMountingHole:MountingHole_2.2mm_M2_DIN965_Pad_TopBottom\\nMountingHole:MountingHole_2.2mm_M2_ISO7380_Pad_TopOnly\\nMountingHole:MountingHole_2.2mm_M2_ISO7380_Pad\\nMountingHole:MountingHole_2.2mm_M2_ISO14580\\nMountingHole:MountingHole_2.2mm_M2_ISO7380\\nMountingHole:MountingHole_2.2mm_M2_Pad_Via\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "SolderJumper-2",
+    "library": "Jumper",
+    "limit": 10
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 7 matching footprints:\\nJumper:SolderJumper-2_P1.3mm_Bridged2Bar_Pad1.0x1.5mm\\nJumper:SolderJumper-2_P1.3mm_Bridged2Bar_RoundedPad1.0x1.5mm\\nJumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm\\nJumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm\\nJumper:SolderJumper-2_P1.3mm_Open_TrianglePad1.0x1.5mm\\nJumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm\\nJumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "MF-R",
+    "limit": 15
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 15 matching footprints:\\nFuse:Fuse_Bourns_MF-RHT050\\nFuse:Fuse_Bourns_MF-RG500\\nFuse:Fuse_Bourns_MF-RG700\\nFuse:Fuse_Bourns_MF-RG600\\nFuse:Fuse_Bourns_MF-RHT200\\nFuse:Fuse_Bourns_MF-RG650\\nFuse:Fuse_Bourns_MF-RG800\\nFuse:Fuse_Bourns_MF-RG400\\nFuse:Fuse_Bourns_MF-RHT400\\nFuse:Fuse_Bourns_MF-RHT700\\nFuse:Fuse_Bourns_MF-RHT550\\nFuse:Fuse_Bourns_MF-RHT800\\nFuse:Fuse_Bourns_MF-RHT650\\nFuse:Fuse_Bourns_MF-RG1100\\nFuse:Fuse_Bourns_MF-RHT750\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "register_footprint_library",
+   "arguments": {
+    "libraryPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/lib/footprints.pretty",
+    "libraryName": "footprints",
+    "projectPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"already_registered\\\": false,\\n  \\\"table_path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/fp-lib-table\\\",\\n  \\\"library_name\\\": \\\"footprints\\\",\\n  \\\"uri\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/lib/footprints.pretty\\\",\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "set_library_table_uri",
+   "arguments": {
+    "tableType": "footprint",
+    "scope": "project",
+    "projectPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9",
+    "libraryName": "footprints",
+    "uri": "${KIPRJMOD}/lib/footprints.pretty"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"message\\\": \\\"'footprints' now points at ${KIPRJMOD}/lib/footprints.pretty\\\",\\n  \\\"tablePath\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/fp-lib-table\\\",\\n  \\\"tableType\\\": \\\"footprint\\\",\\n  \\\"dryRun\\\": false,\\n  \\\"backup\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/.mcp-backups/fp-lib-table.20261203-165355-498\\\",\\n  \\\"libraryName\\\": \\\"footprints\\\",\\n  \\\"previousUri\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/lib/footprints.pretty\\\",\\n  \\\"uri\\\": \\\"${KIPRJMOD}/lib/footprints.pretty\\\",\\n  \\\"resolvedPath\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/lib/footprints.pretty\\\",\\n  \\\"exists\\\": true,\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "batch_list_symbol_pins",
+   "arguments": {
+    "symbols": [
+     "Device:R",
+     "Device:C",
+     "Device:CP",
+     "Device:L",
+     "Device:Polyfuse",
+     "Graphic:Logo_Open_Hardware_Small",
+     "power:PWR_FLAG",
+     "Connector:Barrel_Jack_Switch",
+     "Connector:Screw_Terminal_01x02"
+    ],
+    "compact": false
+   },
+   "is_error": false,
+   "seconds": 0.13,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Device:R \\u2014 2 pin(s) | body 2.54\\u00d710.16mm:\\n    Pin 1 () \\u2014 type: passive at (0,3.81) angle=270\\n    Pin 2 () \\u2014 type: passive at (0,-3.81) angle=90\\nDevice:C \\u2014 2 pin(s) | body 2.54\\u00d710.16mm:\\n    Pin 1 () \\u2014 type: passive at (0,3.81) angle=270\\n    Pin 2 () \\u2014 type: passive at (0,-3.81) angle=90\\nDevice:L \\u2014 2 pin(s) | body 2.54\\u00d710.16mm:\\n    Pin 1 (1) \\u2014 type: passive at (0,3.81) angle=270\\n    Pin 2 (2) \\u2014 type: passive at (0,-3.81) angle=90\\nDevice:Polyfuse \\u2014 2 pin(s) | body 2.54\\u00d710.16mm:\\n    Pin 1 () \\u2014 type: passive at (0,3.81) angle=270\\n    Pin 2 () \\u2014 type: passive at (0,-3.81) angle=90\\nGraphic:Logo_Open_Hardware_Small \\u2014 0 pin(s):\\npower:PWR_FLAG \\u2014 1 pin(s) | body 2.54\\u00d72.54mm:\\n    Pin 1 () \\u2014 type: power_out at (0,0) angle=90\\nConnector:Barrel_Jack_Switch \\u2014 3 pin(s) | body 2.54\\u00d77.62mm:\\n    Pin 1 () \\u2014 type: passive at (7.62,2.54) angle=180\\n    Pin 2 () \\u2014 type: passive at (7.62,-2.54) angle=180\\n    Pin 3 () \\u2014 type: passive at (7.62,0) angle=180\\nConnector:Screw_Terminal_01x02 \\u2014 2 pin(s) | body 2.54\\u00d75.08mm:\\n    Pin 1 (Pin_1) \\u2014 type: passive at (-5.08,0) angle=0\\n    Pin 2 (Pin_2) \\u2014 type: passive at (-5.08,-2.54) angle=0\\n\\nErrors:\\n  Device:CP: Symbol 'Device:CP' not found\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "Fuse_Bourns_MF-RX",
+    "limit": 30
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 matching footprints:\\n\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "TerminalBlock_Phoenix_MKDS-1,5-2",
+    "limit": 10
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 2 matching footprints:\\nTerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal\\nTerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "MountingHole_2.2mm_M2",
+    "library": "MountingHole",
+    "limit": 50
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 17 matching footprints:\\nMountingHole:MountingHole_2.2mm_M2_Pad_TopBottom\\nMountingHole:MountingHole_2.2mm_M2_ISO14580_Pad_TopBottom\\nMountingHole:MountingHole_2.2mm_M2_DIN965_Pad\\nMountingHole:MountingHole_2.2mm_M2_ISO14580_Pad_TopOnly\\nMountingHole:MountingHole_2.2mm_M2_DIN965_Pad_TopBottom\\nMountingHole:MountingHole_2.2mm_M2_ISO7380_Pad_TopOnly\\nMountingHole:MountingHole_2.2mm_M2_ISO7380_Pad\\nMountingHole:MountingHole_2.2mm_M2_ISO14580\\nMountingHole:MountingHole_2.2mm_M2_ISO7380\\nMountingHole:MountingHole_2.2mm_M2_Pad_Via\\nMountingHole:MountingHole_2.2mm_M2_DIN965_Pad_TopOnly\\nMountingHole:MountingHole_2.2mm_M2_Pad_TopOnly\\nMountingHole:MountingHole_2.2mm_M2_ISO7380_Pad_TopBottom\\nMountingHole:MountingHole_2.2mm_M2\\nMountingHole:MountingHole_2.2mm_M2_DIN965\\nMountingHole:MountingHole_2.2mm_M2_ISO14580_Pad\\nMountingHole:MountingHole_2.2mm_M2_Pad\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_symbol_info",
+   "arguments": {
+    "symbol": "Diode:SS34"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Symbol: Diode:SS34\\nValue: SS34\\nDescription: 40V 3A Schottky Diode, SMA\\nFootprint: Diode_SMD:D_SMA\\nDatasheet: https://www.vishay.com/docs/88751/ss32.pdf\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "Fuse_Bourns_MF-R300",
+    "limit": 10
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 matching footprints:\\n\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "CP_Elec_8x10",
+    "limit": 10
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 2 matching footprints:\\nCapacitor_SMD:CP_Elec_8x10.5\\nCapacitor_SMD:CP_Elec_8x10\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "C_Radial_D10.0mm_P5.00mm",
+    "limit": 10
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 matching footprints:\\n\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "TestPoint_Pad_1.5x1.5",
+    "limit": 5
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 1 matching footprints:\\nTestPoint:TestPoint_Pad_1.5x1.5mm\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "C_Polarized",
+    "library": "Device",
+    "limit": 15
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 8 symbols matching \\\"C_Polarized\\\":\\n\\nDevice:C_Polarized | Polarized capacitor\\nDevice:C_Polarized_Series_2C | Set of two polarized capacitors in series\\nDevice:C_Polarized_Small | Polarized capacitor, small symbol\\nDevice:C_Polarized_Small_Series_2C | Set of two polarized capacitors in series, small symbol\\nDevice:C_Polarized_Small_US | Polarized capacitor, small US symbol\\nDevice:C_Polarized_Small_US_Series_2C | Polarized capacitor, small US symbol\\nDevice:C_Polarized_US | Polarized capacitor, US symbol\\nDevice:C_Polarized_US_Series_2C | Polarized capacitor, US symbol\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_project_files",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [\".mcp-backups/fp-lib-table.20261203-165355-498\", \"b36.kicad_pcb\", \"b36.kicad_pro\", \"b36.kicad_sch\", \"fp-lib-table\", \"lib/footprints.pretty/DC-005-5A-2.0-SMT.kicad_mod\", \"lib/footprints.pretty/L_Sunlord_MWSA1004S_10x11.5x4mm.kicad_mod\", \"lib/footprints.pretty/ToolingHole_1.152mm.kicad_mod\"]}"
+  },
+  {
+   "name": "batch_add_and_connect",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "components": [
+     {
+      "symbol": "Connector:Barrel_Jack_Switch",
+      "reference": "J1",
+      "value": "DC-005-5A-2.0-SMT",
+      "footprint": "footprints:DC-005-5A-2.0-SMT",
+      "position": {
+       "x": 30.48,
+       "y": 40.64
+      },
+      "nets": {
+       "1": "GND",
+       "2": "VIN_JACK"
+      }
+     },
+     {
+      "symbol": "Device:Polyfuse",
+      "reference": "F1",
+      "value": "3A hold, >=40V PTC",
+      "footprint": "Fuse:Fuse_Bourns_MF-RG400",
+      "position": {
+       "x": 53.34,
+       "y": 38.1
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "VIN_JACK",
+       "2": "VIN_FUSED"
+      }
+     },
+     {
+      "symbol": "Transistor_FET:AO3401A",
+      "reference": "Q1",
+      "value": "AO3401A (30V MAX)",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "position": {
+       "x": 73.66,
+       "y": 35.56
+      },
+      "rotation": 90,
+      "nets": {
+       "3": "VIN_FUSED",
+       "2": "VIN",
+       "1": "PFET_GATE"
+      }
+     },
+     {
+      "symbol": "Device:D_Zener",
+      "reference": "D1",
+      "value": "5.6V gate clamp",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "position": {
+       "x": 68.58,
+       "y": 58.42
+      },
+      "nets": {
+       "1": "VIN",
+       "2": "PFET_GATE"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R1",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 53.34,
+       "y": 68.58
+      },
+      "nets": {
+       "1": "PFET_GATE",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Connector:TestPoint",
+      "reference": "TP1",
+      "value": "VIN",
+      "footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm",
+      "position": {
+       "x": 91.44,
+       "y": 26.67
+      },
+      "nets": {
+       "1": "VIN"
+      }
+     },
+     {
+      "symbol": "Device:C_Polarized",
+      "reference": "C1",
+      "value": "100uF 50V low ESR",
+      "footprint": "Capacitor_SMD:CP_Elec_10x10.5",
+      "position": {
+       "x": 91.44,
+       "y": 60.96
+      },
+      "nets": {
+       "1": "VIN",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Device:C",
+      "reference": "C2",
+      "value": "4.7uF 50V X7R",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "position": {
+       "x": 105.41,
+       "y": 60.96
+      },
+      "nets": {
+       "1": "VIN",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Regulator_Switching:TPS5430DDA",
+      "reference": "U1",
+      "value": "TPS5430DDA",
+      "footprint": "Package_SO:TI_SO-PowerPAD-8_ThermalVias",
+      "position": {
+       "x": 132.08,
+       "y": 45.72
+      },
+      "nets": {
+       "7": "VIN",
+       "6": "GND",
+       "9": "GND",
+       "1": "BOOT",
+       "8": "SW",
+       "4": "FB"
+      }
+     },
+     {
+      "symbol": "Device:C",
+      "reference": "C3",
+      "value": "10nF 50V",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "position": {
+       "x": 158.75,
+       "y": 31.75
+      },
+      "nets": {
+       "1": "BOOT",
+       "2": "SW"
+      }
+     },
+     {
+      "symbol": "Diode:SS34",
+      "reference": "D2",
+      "value": "SS34 40V 3A",
+      "footprint": "Diode_SMD:D_SMA",
+      "position": {
+       "x": 163.83,
+       "y": 67.31
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "SW",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Device:L",
+      "reference": "L1",
+      "value": "47uH MWSA1004S-470MT",
+      "footprint": "footprints:L_Sunlord_MWSA1004S_10x11.5x4mm",
+      "position": {
+       "x": 181.61,
+       "y": 45.72
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "SW",
+       "2": "VOUT"
+      }
+     },
+     {
+      "symbol": "Device:C_Polarized",
+      "reference": "C4",
+      "value": "100uF 25V low ESR",
+      "footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+      "position": {
+       "x": 197.99,
+       "y": 60.96
+      },
+      "nets": {
+       "1": "VOUT",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Device:C_Polarized",
+      "reference": "C5",
+      "value": "100uF 25V low ESR",
+      "footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+      "position": {
+       "x": 213.36,
+       "y": 60.96
+      },
+      "nets": {
+       "1": "VOUT",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Device:C",
+      "reference": "C6",
+      "value": "1uF 25V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "position": {
+       "x": 228.6,
+       "y": 60.96
+      },
+      "nets": {
+       "1": "VOUT",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Connector:Screw_Terminal_01x02",
+      "reference": "J2",
+      "value": "OUTPUT GND / +",
+      "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "position": {
+       "x": 256.54,
+       "y": 45.72
+      },
+      "nets": {
+       "1": "GND",
+       "2": "VOUT"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R2",
+      "value": "10k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 27.94,
+       "y": 112.395
+      },
+      "nets": {
+       "1": "VOUT",
+       "2": "FB"
+      }
+     },
+     {
+      "symbol": "Jumper:SolderJumper_2_Open",
+      "reference": "JP1",
+      "value": "12V ONLY ONE",
+      "footprint": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+      "position": {
+       "x": 58.42,
+       "y": 106.68
+      },
+      "nets": {
+       "1": "FB",
+       "2": "SEL12"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R3",
+      "value": "1.13k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 73.66,
+       "y": 116.84
+      },
+      "nets": {
+       "1": "SEL12",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Jumper:SolderJumper_2_Open",
+      "reference": "JP2",
+      "value": "3V3 ONLY ONE",
+      "footprint": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+      "position": {
+       "x": 99.06,
+       "y": 106.68
+      },
+      "nets": {
+       "1": "FB",
+       "2": "SEL3V3"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R4",
+      "value": "5.90k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 114.3,
+       "y": 116.84
+      },
+      "nets": {
+       "1": "SEL3V3",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Jumper:SolderJumper_2_Open",
+      "reference": "JP3",
+      "value": "5V ONLY ONE",
+      "footprint": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+      "position": {
+       "x": 139.7,
+       "y": 106.68
+      },
+      "nets": {
+       "1": "FB",
+       "2": "SEL5"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R5",
+      "value": "3.24k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 154.94,
+       "y": 116.84
+      },
+      "nets": {
+       "1": "SEL5",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Jumper:SolderJumper_2_Open",
+      "reference": "JP4",
+      "value": "1V8 ONLY ONE",
+      "footprint": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+      "position": {
+       "x": 180.34,
+       "y": 106.68
+      },
+      "nets": {
+       "1": "FB",
+       "2": "SEL1V8"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R6",
+      "value": "21.3k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 195.58,
+       "y": 116.84
+      },
+      "nets": {
+       "1": "SEL1V8",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R7",
+      "value": "1M 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 224.79,
+       "y": 120.65
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "FB",
+       "2": "LED_BASE"
+      }
+     },
+     {
+      "symbol": "Transistor_BJT:MMBT3904",
+      "reference": "Q2",
+      "value": "MMBT3904",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "position": {
+       "x": 250.19,
+       "y": 120.65
+      },
+      "nets": {
+       "1": "LED_BASE",
+       "2": "GND",
+       "3": "LED_K"
+      }
+     },
+     {
+      "symbol": "Device:LED",
+      "reference": "D3",
+      "value": "High efficiency LED",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "position": {
+       "x": 246.38,
+       "y": 100.33
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "LED_K",
+       "2": "LED_A"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R8",
+      "value": "330k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 246.38,
+       "y": 83.82
+      },
+      "nets": {
+       "1": "VIN",
+       "2": "LED_A"
+      }
+     },
+     {
+      "symbol": "Mechanical:MountingHole",
+      "reference": "H1",
+      "value": "M2 NPTH",
+      "footprint": "MountingHole:MountingHole_2.2mm_M2",
+      "position": {
+       "x": 35.56,
+       "y": 165.1
+      }
+     },
+     {
+      "symbol": "Mechanical:MountingHole",
+      "reference": "H2",
+      "value": "M2 NPTH",
+      "footprint": "MountingHole:MountingHole_2.2mm_M2",
+      "position": {
+       "x": 63.5,
+       "y": 165.1
+      }
+     },
+     {
+      "symbol": "Mechanical:MountingHole",
+      "reference": "H3",
+      "value": "M2 NPTH",
+      "footprint": "MountingHole:MountingHole_2.2mm_M2",
+      "position": {
+       "x": 91.44,
+       "y": 165.1
+      }
+     },
+     {
+      "symbol": "Mechanical:MountingHole",
+      "reference": "H4",
+      "value": "M2 NPTH",
+      "footprint": "MountingHole:MountingHole_2.2mm_M2",
+      "position": {
+       "x": 119.38,
+       "y": 165.1
+      }
+     },
+     {
+      "symbol": "Graphic:Logo_Open_Hardware_Small",
+      "reference": "LOGO1",
+      "value": "Open hardware",
+      "footprint": "Symbol:OSHW-Logo_5.7x6mm_SilkScreen",
+      "position": {
+       "x": 151.13,
+       "y": 165.1
+      }
+     },
+     {
+      "symbol": "power:PWR_FLAG",
+      "reference": "#FLG01",
+      "position": {
+       "x": 105.41,
+       "y": 26.67
+      },
+      "nets": {
+       "1": "VIN"
+      }
+     },
+     {
+      "symbol": "power:PWR_FLAG",
+      "reference": "#FLG02",
+      "position": {
+       "x": 27.94,
+       "y": 68.58
+      },
+      "nets": {
+       "1": "GND"
+      }
+     }
+    ]
+   },
+   "is_error": false,
+   "seconds": 17.86,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Placed 36 component(s), connected 65 pin(s)\\n  \\u26a0 Power nets without PWR_FLAG: VIN_FUSED, VIN_JACK. Add a PWR_FLAG component to each to suppress ERC power-pin errors.\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "generate_netlist",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.3,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"=== Netlist for /home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch ===\\n\\nComponents (34):\\n  C1: 100uF 50V low ESR (Capacitor_SMD:CP_Elec_10x10.5)\\n  C2: 4.7uF 50V X7R (Capacitor_SMD:C_1210_3225Metric)\\n  C3: 10nF 50V (Capacitor_SMD:C_0603_1608Metric)\\n  C4: 100uF 25V low ESR (Capacitor_SMD:CP_Elec_8x10.5)\\n  C5: 100uF 25V low ESR (Capacitor_SMD:CP_Elec_8x10.5)\\n  C6: 1uF 25V X7R (Capacitor_SMD:C_1206_3216Metric)\\n  D1: 5.6V gate clamp (Diode_SMD:D_SOD-123)\\n  D2: SS34 40V 3A (Diode_SMD:D_SMA)\\n  D3: High efficiency LED (LED_SMD:LED_0603_1608Metric)\\n  F1: 3A hold, >=40V PTC (Fuse:Fuse_Bourns_MF-RG400)\\n  H1: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H2: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H3: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H4: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  J1: DC-005-5A-2.0-SMT (footprints:DC-005-5A-2.0-SMT)\\n  J2: OUTPUT GND / + (TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal)\\n  JP1: 12V ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP2: 3V3 ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP3: 5V ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP4: 1V8 ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  L1: 47uH MWSA1004S-470MT (footprints:L_Sunlord_MWSA1004S_10x11.5x4mm)\\n  LOGO1: Open hardware (Symbol:OSHW-Logo_5.7x6mm_SilkScreen)\\n  Q1: AO3401A (30V MAX) (Package_TO_SOT_SMD:SOT-23)\\n  Q2: MMBT3904 (Package_TO_SOT_SMD:SOT-23)\\n  R1: 100k (Resistor_SMD:R_0603_1608Metric)\\n  R2: 10k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R3: 1.13k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R4: 5.90k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R5: 3.24k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R6: 21.3k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R7: 1M 1% (Resistor_SMD:R_0603_1608Metric)\\n  R8: 330k (Resistor_SMD:R_0603_1608Metric)\\n  TP1: VIN (TestPoint:TestPoint_Pad_1.5x1.5mm)\\n  U1: TPS5430DDA (Package_SO:TI_SO-PowerPAD-8_ThermalVias)\\n\\nNets (20):\\n  /BOOT: C3/1, U1/1\\n  /FB: JP1/1, JP2/1, JP3/1, JP4/1, R2/2, R7/1, U1/4\\n  /GND: C1/2, C2/2, C4/2, C5/2, C6/2, D2/2, J1/1, J2/1, Q2/2, R1/2, R3/2, R4/2, R5/2, R6/2, U1/6, U1/9\\n  /LED_A: D3/2, R8/2\\n  /LED_BASE: Q2/1, R7/2\\n  /LED_K: D3/1, Q2/3\\n  /PFET_GATE: D1/2, Q1/1, R1/1\\n  /SEL1V8: JP4/2, R6/1\\n  /SEL3V3: JP2/2, R4/1\\n  /SEL5: JP3/2, R5/1\\n  /SEL12: JP1/2, R3/1\\n  /SW: C3/2, D2/1, L1/1, U1/8\\n  /VIN: C1/1, C2/1, D1/1, Q1/2, R8/1, TP1/1, U1/7\\n  /VIN_FUSED: F1/2, Q1/3\\n  /VIN_JACK: F1/1, J1/2\\n  /VOUT: C4/1, C5/1, C6/1, J2/2, L1/2, R2/1\\n  unconnected-(J1-Pad3): J1/3\\n  unconnected-(U1-EN-Pad5): U1/5\\n  unconnected-(U1-NC-Pad2): U1/2\\n  unconnected-(U1-NC-Pad3): U1/3\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "run_erc",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 1.76,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"ERC result: 3 violation(s)\\n  Errors: 3  Warnings: 0  Info: 0\\n\\n1. [error] Pin not connected @ (38.1, 40.64)\\n2. [error] Pin not connected @ (119.38, 50.8)\\n3. [error] Input pin not driven by any Output pins @ (119.38, 50.8)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_schematic_view",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "width": 1600,
+    "height": 1100
+   },
+   "is_error": false,
+   "seconds": 0.47,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"image\", \"data\": \"iVBORw0KGgoAAAANSUhEUgAABkAAAARMCAIAAABOM8iiAAAACXBIWXMAAA7EAAAOxAGVKw4bAAGbEklEQVR4nOzdB1hUZ/r3cZPdbDbZ3Wx2N/lnY7KpxthBVLBFTSxJbIltjRpLIkXFWDAqKAIiCKjYUUFULCjNLoggUlREQQXFikgTFEQEpMPAe8JZ5h0BUQmcMzjfz3VfXM88c2a45wzMMD9OaVYBAAAAAAAAqLFmcjcAAAAAAAAA1IUACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGqNAAsAAAAAAABqjQALAAAAAAAAao0ACwAAAAAAAGpN3QMsRVlZQVYWRVEURVEURVEURVEU1UhVrlDInQA9hboHWCHm5q6dOu3q25eiqCfVVj29dR99JHsbFKXmteqdd2TvgaLUvDa2auWipSV7GxSlzrX9iy9WN28uexsUpeYl/N21o08f2dugnr02a2mdtrOTOwF6CnUPsPymTEk+eVLuLlC7coUiYuVKubtAhfA7IvymyN0FalFaVHTSxiZwzpwAE5O8jAy529F0bj16yN0CapF86lTQvHli+RoaXvXxkbsjjSb85XrZ3V3uLlC7e9HRVzw95e4CFdlJSR4DB8rdBWqRd/++r4GB+IYSvXWr3O1oOuHvrsLsbLm7QO2Ev76EP7qiNmxQnbx55EjQ/PlytfSMCLBQf/7Tpzu+9ZbcXYAAS32dXbPmwPjx8ceOBZubb2rTRlFaKndHGo0ASz3lpqbeDgwU6qq3t9NnnyWFhcndkUYjwFJnR42N43x95e4CBFjq65a/v8+IEeJ7yr2YGLnb0XQEWGorzs9vY+vW0du2pZ0/rzpPgNUACLDU1sHx43d99dWmtm3lbgQEWE3Dli5d0i5ckLsLjUaApc5K8vO39+yZEBQkdyOajgBLbSlKSzd+/nlZSUlRTk55ebnc7Wg0Aiy1dXHLFvYOUR8EWGrLuV27h7dv15wnwGoABFhqKys+vqLyp1/uRkCA1QQU5+U5tWhRWlQkdyMajQBLnfn/8svqd9/1HDqUDRXlRYCltm4dPXr4558rKn9ZUsLD5W5HoxFgqS2/adPWvP++i5bWxjZtghculLsdTUeApZ4yYmNXN2/u3L698Nlk51dflRQUKK8iwGoABFhqjgBLHRBgqbminJwdvXpxLAbZEWCpufLy8r2jR59YsEDuRjQaAZbaOvDjj/EBARX8bawGCLDUVoyb261jx4RBUW6u02ef3b96Ve6ONBoBlnqKO3p0xT/+UfDwoTD2NTQUSnkVAVYD4E1azRFgqQMCLHVWkJXl1r37VW9vuRsBAVYTcPPw4UATE7m70GgEWGrLRUvLVUdHKMe33trUpk1h5WcPyIIAq0k4oq+fFBoqdxcajQBLPQmfHIXfDuX48OTJyqsIsBoAAZaaI8BSBwRYaiv//v2turrX9+2TuxH8hgBLPT2IiyvKzRXHJ8zMeDWTFwGW+uNvY9kRYKmthwkJBVlZ4niLri4728qLAEs9ZVy+7KKtLY7PrFixb8wY5VUEWA2AN2m15T99+q6+fVf885/C11O2tnK3o9EIsNTW6ubNXbS0hN8RoTwGDVLdyRzSI8BST5fd3de8996OPn1cdXQ2tGyZn5kpd0cajQBL/QXNm1ftvFGQGAGW2orz9V3TvPn2Xr2c27ff1a+f3O1oOgIstSV8KtnUtu3mjh3Xf/KJeGBrEQFWAyDAUlvFeXkFWVl59+8LX/lYLi8CLLUl/pqIxVu47Aiw1FZxfr7wO5KfmVmuUMjdi6YjwFJ/irIyuVvQdARY6kz4VPLbH13sY6sGCLDUWWFOjvB3V7Uz5xBgNYCnBljR27b5GhhQlCaX13ffbWrTRvY2KErNa3Xz5rL3QFFqXlv19HZ99ZXsbVCUOteBsWPXffih7G1QlJqX8HfXoYkTZW+DUq0rHh51RCsEWA3gqQGWW48eaVFRFKXhlRgSInsPFKXmxa8JRT21kk+dSjlzRvY2KErNizcUinpq8WuibiU8I3VvPUqA1QCeJcCSrBkAAAAAAICmpTA7mwCr0RFgAQAAAAAA1BsBlhQIsAAAAAAAAOqNAEsKBFgAAAAAAAD1RoAlBQIsAAAAAACAeiPAkgIBFgAAAAAAQL0RYEmBAAsAAAAAAKDeCLCkQIAFAAAAAABQbwRYUiDAAgAAAAAAqDcCLCkQYAEAAAAAANQbAZYUCLAAAAAAAADqjQBLCgRYAAAAAAAA9UaAJQUCLAAAAAAAgHojwJICARYAAAAAAEC9EWBJgQALAAAAAACg3giwpECABQAAAAAAUG8EWFIgwAIAAAAAAKg3AiwpEGABAAAAAADUGwGWFAiwAAAAAAAA6o0ASwoEWAAAAAAAAPVGgCUFAiwAAAAAAIB6I8CSAgEWAAAAAABAvRFgSYEACwAAAAAAoN4IsKRAgAUAAAAAAFBvBFhSIMACAAAAAACoNwIsKRBgAQAAAAAA1BsBlhQIsAAAAAAAAOqNAEsKBFgAAAAAAAD1RoAlBQIsAAAAAACAeiPAkgIBFgAAAAAAQL0RYEmBAAsAAAAAAKDeCLCkQIAFAAAAAABQbwRYUiDAAgAAAAAAqDcCLCkQYAEAAAAAANQbAZYUCLAAAAAAAADqjQBLCgRYAAAAAAAA9UaAJQUCLAAAAAAAgHojwJICARYAAAAAAEC9EWBJgQALAAAAAACg3giwpECABQAAAAAAUG8EWFIgwAIAAAAAAKg3AiwpEGABAAAAAADUGwGWFAiwAAAAAAAA6o0ASwoEWAAAAAAAAPVGgCUFAiwAAAAAAIB6I8CSAgEWAAAAAABAvRFgSYEACwAAAAAAoN4IsKRAgAUAAAAAAFBvBFhSIMACAAAAAACoNwIsKRBgAQAAAAAA1BsBlhQIsAAAAAAAAOqNAEsKBFgAAAAAAAD1RoAlBQIsAAAAAACAeiPAkgIBFgAAAAAAQL0RYEmBAAsAaiorLj5la+uqo+PasaNzu3ZB8+YVPHggd1MAAAAA1BEBlhQIsACgmpKCgp1ffnnK1rY4L0+4qCgru+zu7tqpU15GhtytAQAAAFA7BFhSIMACgGrOLF8eamVVbfLGwYP7Ro+WpR8AasvT01PuFgAAgPwIsKRAgAUA1WzV1RXegWrOb2rduqy4WPp+nktxaemjwkJh8KBy8zEAjapbt25ytwAAAORHgCUFAiwAuHznzsiNG3svWzZwzZofnJ1Xtm9/JTX1y+XLhcl+jo47wsPFxdz79xfemSa7ucnbbd1WBwa6R0REJSaOcXGpqIyxvlqxQnggQi3Yt0+YSX348MS1a9Vutff8+cFr1woP/2pamjiTlZf34+bNwsOPTEhQXdJwx47SsjIpHg"
+  },
+  {
+   "name": "get_schematic_component",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "reference": "J1"
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Component J1 at (30.48, 40.64, angle=0\\u00b0)\\nFields:\\n  Reference: \\\"J1\\\" @ (30.48, 35.56, angle=0\\u00b0)\\n  Value: \\\"DC-005-5A-2.0-SMT\\\" @ (30.48, 45.72, angle=0\\u00b0)\\n  Footprint: \\\"footprints:DC-005-5A-2.0-SMT\\\" @ (31.75, 39.624, angle=0\\u00b0)\\n  Datasheet: \\\"\\\" @ (31.75, 39.624, angle=0\\u00b0)\\n  Description: \\\"DC Barrel Jack with an internal switch\\\" @ (30.48, 40.64, angle=0\\u00b0)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "validate_schematic",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.29,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"valid\\\": true,\\n  \\\"path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch\\\",\\n  \\\"message\\\": \\\"b36.kicad_sch is valid\\\",\\n  \\\"errorCount\\\": 0,\\n  \\\"warningCount\\\": 0,\\n  \\\"issues\\\": [],\\n  \\\"kicadCli\\\": {\\n    \\\"ran\\\": true,\\n    \\\"ok\\\": true,\\n    \\\"exitCode\\\": 0,\\n    \\\"output\\\": \\\"Successfully saved schematic file using the latest format\\\"\\n  },\\n  \\\"componentCount\\\": 36,\\n  \\\"semanticChecksRan\\\": true,\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "read_project_file",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": \"(kicad_sch\\n\\t(version 20260101)\\n\\t(generator \\\"eeschema\\\")\\n\\t(generator_version \\\"10.0\\\")\\n\\t(uuid febd5261-e1b3-4be6-84d5-b4e64cae45e6)\\n\\t(paper \\\"A4\\\")\\n\\t(lib_symbols\\n\\t\\t(symbol \\\"Connector:Barrel_Jack_Switch\\\"\\n\\t\\t\\t(pin_names\\n\\t\\t\\t\\t(hide yes)\\n\\t\\t\\t)\\n\\t\\t\\t(exclude_from_sim no)\\n\\t\\t\\t(in_bom yes)\\n\\t\\t\\t(on_board yes)\\n\\t\\t\\t(in_pos_files yes)\\n\\t\\t\\t(duplicate_pin_numbers_are_jumpers no)\\n\\t\\t\\t(property \\\"Reference\\\" \\\"J\\\"\\n\\t\\t\\t\\t(at 0 5.334 0)\\n\\t\\t\\t\\t(show_name no)\\n\\t\\t\\t\\t(do_not_autoplace no)\\n\\t\\t\\t\\t(effects\\n\\t\\t\\t\\t\\t(font\\n\\t\\t\\t\\t\\t\\t(size 1.27 1.27)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t)\\n\\t\\t\\t(property \\\"Value\\\" \\\"Barrel_Jack_Switch\\\"\\n\\t\\t\\t\\t(at 0 -5.08 0)\\n\\t\\t\\t\\t(show_name no)\\n\\t\\t\\t\\t(do_not_autoplace no)\\n\\t\\t\\t\\t(effects\\n\\t\\t\\t\\t\\t(font\\n\\t\\t\\t\\t\\t\\t(size 1.27 1.27)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t)\\n\\t\\t\\t(property \\\"Footprint\\\" \\\"\\\"\\n\\t\\t\\t\\t(at 1.27 -1.016 0)\\n\\t\\t\\t\\t(show_name no)\\n\\t\\t\\t\\t(do_not_autoplace no)\\n\\t\\t\\t\\t(hide yes)\\n\\t\\t\\t\\t(effects\\n\\t\\t\\t\\t\\t(font\\n\\t\\t\\t\\t\\t\\t(size 1.27 1.27)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t)\\n\\t\\t\\t(property \\\"Datasheet\\\" \\\"\\\"\\n\\t\\t\\t\\t(at 1.27 -1.016 0)\\n\\t\\t\\t\\t(show_name no)\\n\\t\\t\\t\\t(do_not_autoplace no)\\n\\t\\t\\t\\t(hide yes)\\n\\t\\t\\t\\t(effects\\n\\t\\t\\t\\t\\t(font\\n\\t\\t\\t\\t\\t\\t(size 1.27 1.27)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t)\\n\\t\\t\\t(property \\\"Description\\\" \\\"DC Barrel Jack with an internal switch\\\"\\n\\t\\t\\t\\t(at 0 0 0)\\n\\t\\t\\t\\t(show_name no)\\n\\t\\t\\t\\t(do_not_autoplace no)\\n\\t\\t\\t\\t(hide yes)\\n\\t\\t\\t\\t(effects\\n\\t\\t\\t\\t\\t(font\\n\\t\\t\\t\\t\\t\\t(size 1.27 1.27)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t)\\n\\t\\t\\t(property \\\"ki_keywords\\\" \\\"DC power barrel jack connector\\\"\\n\\t\\t\\t\\t(at 0 0 0)\\n\\t\\t\\t\\t(show_name no)\\n\\t\\t\\t\\t(do_not_autoplace no)\\n\\t\\t\\t\\t(hide yes)\\n\\t\\t\\t\\t(effects\\n\\t\\t\\t\\t\\t(font\\n\\t\\t\\t\\t\\t\\t(size 1.27 1.27)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t)\\n\\t\\t\\t(property \\\"ki_fp_filters\\\" \\\"BarrelJack*\\\"\\n\\t\\t\\t\\t(at 0 0 0)\\n\\t\\t\\t\\t(show_name no)\\n\\t\\t\\t\\t(do_not_autoplace no)\\n\\t\\t\\t\\t(hide yes)\\n\\t\\t\\t\\t(effects\\n\\t\\t\\t\\t\\t(font\\n\\t\\t\\t\\t\\t\\t(size 1.27 1.27)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t)\\n\\t\\t\\t(symbol \\\"Barrel_Jack_Switch_0_1\\\"\\n\\t\\t\\t\\t(rectangle\\n\\t\\t\\t\\t\\t(start -5.08 3.81)\\n\\t\\t\\t\\t\\t(end 5.08 -3.81)\\n\\t\\t\\t\\t\\t(stroke\\n\\t\\t\\t\\t\\t\\t(width 0.254)\\n\\t\\t\\t\\t\\t\\t(type default)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(fill\\n\\t\\t\\t\\t\\t\\t(type background)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t\\t(polyline\\n\\t\\t\\t\\t\\t(pts\\n\\t\\t\\t\\t\\t\\t(xy -3.81 -2.54) (xy -2.54 -2.54) (xy -1.27 -1.27) (xy 0 -2.54) (xy 2.54 -2.54) (xy 5.08 -2.54)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(stroke\\n\\t\\t\\t\\t\\t\\t(width 0.254)\\n\\t\\t\\t\\t\\t\\t(type default)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(fill\\n\\t\\t\\t\\t\\t\\t(type none)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t\\t(arc\\n\\t\\t\\t\\t\\t(start -3.302 1.905)\\n\\t\\t\\t\\t\\t(mid -3.9343 2.54)\\n\\t\\t\\t\\t\\t(end -3.302 3.175)\\n\\t\\t\\t\\t\\t(stroke\\n\\t\\t\\t\\t\\t\\t(width 0.254)\\n\\t\\t\\t\\t\\t\\t(type default)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(fill\\n\\t\\t\\t\\t\\t\\t(type none)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t\\t(arc\\n\\t\\t\\t\\t\\t(start -3.302 1.905)\\n\\t\\t\\t\\t\\t(mid -3.9343 2.54)\\n\\t\\t\\t\\t\\t(end -3.302 3.175)\\n\\t\\t\\t\\t\\t(stroke\\n\\t\\t\\t\\t\\t\\t(width 0.254)\\n\\t\\t\\t\\t\\t\\t(type default)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(fill\\n\\t\\t\\t\\t\\t\\t(type outline)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t\\t(polyline\\n\\t\\t\\t\\t\\t(pts\\n\\t\\t\\t\\t\\t\\t(xy 1.27 -2.286) (xy 1.905 -1.651)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(stroke\\n\\t\\t\\t\\t\\t\\t(width 0.254)\\n\\t\\t\\t\\t\\t\\t(type default)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(fill\\n\\t\\t\\t\\t\\t\\t(type none)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t\\t(rectangle\\n\\t\\t\\t\\t\\t(start 3.683 3.175)\\n\\t\\t\\t\\t\\t(end -3.302 1.905)\\n\\t\\t\\t\\t\\t(stroke\\n\\t\\t\\t\\t\\t\\t(width 0.254)\\n\\t\\t\\t\\t\\t\\t(type default)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(fill\\n\\t\\t\\t\\t\\t\\t(type outline)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t\\t(polyline\\n\\t\\t\\t\\t\\t(pts\\n\\t\\t\\t\\t\\t\\t(xy 5.08 2.54) (xy 3.81 2.54)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(stroke\\n\\t\\t\\t\\t\\t\\t(width 0.254)\\n\\t\\t\\t\\t\\t\\t(type default)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t\\t(fill\\n\\t\\t\\t\\t\\t\\t(type none)\\n\\t\\t\\t\\t\\t)\\n\\t\\t\\t\\t)\\n\\t\\t\\t\\t(polyline\\n\\t\\t\\t\\t\\t"
+  },
+  {
+   "name": "find_overlapping_elements",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 overlap(s):\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "find_wires_crossing_symbols",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 1 wire(s) crossing symbols:\\n  1. Wire (246.38,104.14)\\u2192(252.73,115.57000000000001) crosses D3 (Device:LED)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_floating_labels",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.65,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"No floating labels found.\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_footprint_info",
+   "arguments": {
+    "library_name": "Fuse",
+    "footprint_name": "Fuse_Bourns_MF-RG400"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Footprint: Fuse_Bourns_MF-RG400\\nLibrary: Fuse\\nDescription: PTC Resettable Fuse, Ihold = 4.0A, Itrip=6.8A, http://www.bourns.com/docs/Product-Datasheets/mfrg.pdf\\nKeywords: ptc resettable fuse polyfuse THT\\n2 pads: 1, 2\\n  pad 1: thru_hole circle\\n  pad 2: thru_hole circle\\nLayers used: *.Cu, *.Mask, F.CrtYd, F.Cu, F.Fab, F.SilkS\\nCourtyard size: 10.4mm x 3.5mm\\nAttributes: {\\\"type\\\":\\\"through_hole\\\",\\\"board_only\\\":false,\\\"exclude_from_pos_files\\\":false,\\\"exclude_from_bom\\\":false}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_footprint_info",
+   "arguments": {
+    "library_name": "MountingHole",
+    "footprint_name": "MountingHole_2.2mm_M2"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Footprint: MountingHole_2.2mm_M2\\nLibrary: MountingHole\\nDescription: Mounting Hole 2.2mm, M2, no annular, generated by kicad-footprint-generator mountinghole.py\\nKeywords: mountinghole M2\\n1 pads: \\n  pad : np_thru_hole circle\\nLayers used: *.Cu, *.Mask, Cmts.User, F.CrtYd, F.Cu, F.Fab, F.SilkS\\nAttributes: {\\\"type\\\":\\\"exclude_from_pos_files\\\",\\\"board_only\\\":false,\\\"exclude_from_pos_files\\\":true,\\\"exclude_from_bom\\\":true}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_schematic_wires",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.09,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Wires (4):\\n  (49.53, 38.1) \\u2192 (38.1, 43.18)\\n  (68.58, 33.02) \\u2192 (57.150000000000006, 38.1)\\n  (246.38, 104.14) \\u2192 (252.73, 115.57000000000001)\\n  (246.38, 87.63) \\u2192 (246.38, 96.52)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_schematic_pin_locations",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "reference": "J1"
+   },
+   "is_error": false,
+   "seconds": 0.12,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Pin locations for J1:\\n  Pin 1 (1): x=38.1, y=38.1, angle=0\\u00b0\\n  Pin 2 (2): x=38.1, y=43.18, angle=0\\u00b0\\n  Pin 3 (3): x=38.1, y=40.64, angle=0\\u00b0\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_schematic_pin_locations",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "reference": "D3"
+   },
+   "is_error": false,
+   "seconds": 0.21,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Pin locations for D3:\\n  Pin 1 (K): x=246.38, y=104.14, angle=270\\u00b0\\n  Pin 2 (A): x=246.38, y=96.52, angle=90\\u00b0\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_schematic_pin_locations",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "reference": "Q2"
+   },
+   "is_error": false,
+   "seconds": 0.11,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Pin locations for Q2:\\n  Pin 1 (B): x=245.10999999999999, y=120.65, angle=180\\u00b0\\n  Pin 2 (E): x=252.73, y=125.73, angle=270\\u00b0\\n  Pin 3 (C): x=252.73, y=115.57000000000001, angle=90\\u00b0\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "Fuse_Bourns_MF-R",
+    "library": "Fuse",
+    "limit": 100
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 27 matching footprints:\\nFuse:Fuse_Bourns_MF-RHT050\\nFuse:Fuse_Bourns_MF-RG500\\nFuse:Fuse_Bourns_MF-RG700\\nFuse:Fuse_Bourns_MF-RG600\\nFuse:Fuse_Bourns_MF-RHT200\\nFuse:Fuse_Bourns_MF-RG650\\nFuse:Fuse_Bourns_MF-RG800\\nFuse:Fuse_Bourns_MF-RG400\\nFuse:Fuse_Bourns_MF-RHT400\\nFuse:Fuse_Bourns_MF-RHT700\\nFuse:Fuse_Bourns_MF-RHT550\\nFuse:Fuse_Bourns_MF-RHT800\\nFuse:Fuse_Bourns_MF-RHT650\\nFuse:Fuse_Bourns_MF-RG1100\\nFuse:Fuse_Bourns_MF-RHT750\\nFuse:Fuse_Bourns_MF-RHT070\\nFuse:Fuse_Bourns_MF-RHT500\\nFuse:Fuse_Bourns_MF-RG1000\\nFuse:Fuse_Bourns_MF-RG900\\nFuse:Fuse_Bourns_MF-RHT1300\\nFuse:Fuse_Bourns_MF-RHT900\\nFuse:Fuse_Bourns_MF-RG300\\nFuse:Fuse_Bourns_MF-RHT600\\nFuse:Fuse_Bourns_MF-RHT1100\\nFuse:Fuse_Bourns_MF-RHT100\\nFuse:Fuse_Bourns_MF-RHT1000\\nFuse:Fuse_Bourns_MF-RHT300\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_schematic_labels",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "netName": "GND"
+   },
+   "is_error": false,
+   "seconds": 0.08,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Labels (17):\\n  [net] GND at (38.1, 38.1)\\n  [net] GND at (53.34, 72.39)\\n  [net] GND at (91.44, 64.77)\\n  [net] GND at (105.41, 64.77)\\n  [net] GND at (129.54000000000002, 55.879999999999995)\\n  [net] GND at (132.08, 55.879999999999995)\\n  [net] GND at (163.83, 63.5)\\n  [net] GND at (198.12, 64.77)\\n  [net] GND at (213.36, 64.77)\\n  [net] GND at (228.6, 64.77)\\n  [net] GND at (251.46, 45.72)\\n  [net] GND at (73.66, 120.65)\\n  [net] GND at (114.3, 120.65)\\n  [net] GND at (154.94, 120.65)\\n  [net] GND at (195.58, 120.65)\\n  [net] GND at (252.73, 125.73)\\n  [net] GND at (27.94, 68.58)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_footprint_info",
+   "arguments": {
+    "library_name": "Fuse",
+    "footprint_name": "Fuse_Bourns_MF-RG300"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Footprint: Fuse_Bourns_MF-RG300\\nLibrary: Fuse\\nDescription: PTC Resettable Fuse, Ihold = 3.0A, Itrip=5.1A, http://www.bourns.com/docs/Product-Datasheets/mfrg.pdf\\nKeywords: ptc resettable fuse polyfuse THT\\n2 pads: 1, 2\\n  pad 1: thru_hole circle\\n  pad 2: thru_hole circle\\nLayers used: *.Cu, *.Mask, F.CrtYd, F.Cu, F.Fab, F.SilkS\\nCourtyard size: 7.6mm x 3.5mm\\nAttributes: {\\\"type\\\":\\\"through_hole\\\",\\\"board_only\\\":false,\\\"exclude_from_pos_files\\\":false,\\\"exclude_from_bom\\\":false}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_schematic_component",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "reference": "U1"
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Component U1 at (132.08, 45.72, angle=0\\u00b0)\\nFields:\\n  Reference: \\\"U1\\\" @ (132.08, 38.1, angle=0\\u00b0)\\n  Value: \\\"TPS5430DDA\\\" @ (132.08, 58.42, angle=0\\u00b0)\\n  Footprint: \\\"Package_SO:TI_SO-PowerPAD-8_ThermalVias\\\" @ (133.35, 36.83, angle=0\\u00b0)\\n  Datasheet: \\\"http://www.ti.com/lit/ds/symlink/tps5430.pdf\\\" @ (132.08, 45.72, angle=0\\u00b0)\\n  Description: \\\"3A, Step Down Swift Converter, Adjustable Output Voltage, 5.5-36V Input Voltage, PowerSO-8\\\" @ (132.08, 45.72, angle=0\\u00b0)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "delete_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "start": {
+     "x": 49.53,
+     "y": 38.1
+    },
+    "end": {
+     "x": 38.1,
+     "y": 43.18
+    }
+   },
+   "is_error": false,
+   "seconds": 0.2,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Deleted wire from (49.53, 38.1) to (38.1, 43.18)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "delete_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "start": {
+     "x": 246.38,
+     "y": 104.14
+    },
+    "end": {
+     "x": 252.73,
+     "y": 115.57
+    }
+   },
+   "is_error": false,
+   "seconds": 0.22,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Deleted wire from (246.38, 104.14) to (252.73, 115.57)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "delete_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "start": {
+     "x": 68.58,
+     "y": 33.02
+    },
+    "end": {
+     "x": 57.15,
+     "y": 38.1
+    }
+   },
+   "is_error": false,
+   "seconds": 0.23,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Deleted wire from (68.58, 33.02) to (57.15, 38.1)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "delete_schematic_net_label",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "netName": "GND",
+    "position": {
+     "x": 38.1,
+     "y": 38.1
+    }
+   },
+   "is_error": false,
+   "seconds": 0.1,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Deleted net label 'GND'\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "waypoints": [
+     [
+      38.1,
+      38.1
+     ],
+     [
+      49.53,
+      38.1
+     ]
+    ]
+   },
+   "is_error": false,
+   "seconds": 1.38,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Wire added successfully; start snapped to J1/1 at [38.1, 38.1]; end snapped to F1/1 at [49.53, 38.1]\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "waypoints": [
+     [
+      57.15,
+      38.1
+     ],
+     [
+      63.5,
+      38.1
+     ],
+     [
+      63.5,
+      33.02
+     ],
+     [
+      68.58,
+      33.02
+     ]
+    ]
+   },
+   "is_error": false,
+   "seconds": 0.65,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Wire added successfully; start snapped to F1/2 at [57.150000000000006, 38.1]; end snapped to Q1/3 at [68.58, 33.02]\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "waypoints": [
+     [
+      246.38,
+      104.14
+     ],
+     [
+      246.38,
+      110.49
+     ],
+     [
+      252.73,
+      110.49
+     ],
+     [
+      252.73,
+      115.57
+     ]
+    ]
+   },
+   "is_error": false,
+   "seconds": 1.11,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Wire added successfully; start snapped to D3/1 at [246.38, 104.14]; end snapped to Q2/3 at [252.73, 115.57000000000001]\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_net_label",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "netName": "GND",
+    "componentRef": "J1",
+    "pinNumber": "2"
+   },
+   "is_error": false,
+   "seconds": 0.26,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"message\\\": \\\"Added net label 'GND' at exact pin endpoint J1/2 (38.1, 43.18)\\\",\\n  \\\"actual_position\\\": [\\n    38.1,\\n    43.18\\n  ],\\n  \\\"orientation\\\": 0,\\n  \\\"snapped_to_pin\\\": {\\n    \\\"component\\\": \\\"J1\\\",\\n    \\\"pin\\\": \\\"2\\\"\\n  },\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "batch_add_no_connects",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "pins": [
+     {
+      "componentRef": "J1",
+      "pinName": "3"
+     },
+     {
+      "componentRef": "U1",
+      "pinName": "5"
+     }
+    ]
+   },
+   "is_error": false,
+   "seconds": 0.54,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Placed 2 no-connect marker(s), 0 failed\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "Fuse_Radial",
+    "library": "Fuse",
+    "limit": 30
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 matching footprints:\\n\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "run_erc",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 1.63,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"ERC result: 1 violation(s)\\n  Errors: 0  Warnings: 1  Info: 0\\n\\n1. [warning] Both GND and VIN_JACK are attached to the same items; GND will be used in the netlist @ (228.6, 64.77)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "generate_netlist",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.25,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"=== Netlist for /home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch ===\\n\\nComponents (34):\\n  C1: 100uF 50V low ESR (Capacitor_SMD:CP_Elec_10x10.5)\\n  C2: 4.7uF 50V X7R (Capacitor_SMD:C_1210_3225Metric)\\n  C3: 10nF 50V (Capacitor_SMD:C_0603_1608Metric)\\n  C4: 100uF 25V low ESR (Capacitor_SMD:CP_Elec_8x10.5)\\n  C5: 100uF 25V low ESR (Capacitor_SMD:CP_Elec_8x10.5)\\n  C6: 1uF 25V X7R (Capacitor_SMD:C_1206_3216Metric)\\n  D1: 5.6V gate clamp (Diode_SMD:D_SOD-123)\\n  D2: SS34 40V 3A (Diode_SMD:D_SMA)\\n  D3: High efficiency LED (LED_SMD:LED_0603_1608Metric)\\n  F1: 3A hold, >=40V PTC (Fuse:Fuse_Bourns_MF-RG400)\\n  H1: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H2: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H3: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H4: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  J1: DC-005-5A-2.0-SMT (footprints:DC-005-5A-2.0-SMT)\\n  J2: OUTPUT GND / + (TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal)\\n  JP1: 12V ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP2: 3V3 ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP3: 5V ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP4: 1V8 ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  L1: 47uH MWSA1004S-470MT (footprints:L_Sunlord_MWSA1004S_10x11.5x4mm)\\n  LOGO1: Open hardware (Symbol:OSHW-Logo_5.7x6mm_SilkScreen)\\n  Q1: AO3401A (30V MAX) (Package_TO_SOT_SMD:SOT-23)\\n  Q2: MMBT3904 (Package_TO_SOT_SMD:SOT-23)\\n  R1: 100k (Resistor_SMD:R_0603_1608Metric)\\n  R2: 10k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R3: 1.13k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R4: 5.90k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R5: 3.24k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R6: 21.3k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R7: 1M 1% (Resistor_SMD:R_0603_1608Metric)\\n  R8: 330k (Resistor_SMD:R_0603_1608Metric)\\n  TP1: VIN (TestPoint:TestPoint_Pad_1.5x1.5mm)\\n  U1: TPS5430DDA (Package_SO:TI_SO-PowerPAD-8_ThermalVias)\\n\\nNets (20):\\n  /BOOT: C3/1, U1/1\\n  /FB: JP1/1, JP2/1, JP3/1, JP4/1, R2/2, R7/1, U1/4\\n  /GND: C1/2, C2/2, C4/2, C5/2, C6/2, D2/2, J1/2, J2/1, Q2/2, R1/2, R3/2, R4/2, R5/2, R6/2, U1/6, U1/9\\n  /LED_A: D3/2, R8/2\\n  /LED_BASE: Q2/1, R7/2\\n  /LED_K: D3/1, Q2/3\\n  /PFET_GATE: D1/2, Q1/1, R1/1\\n  /SEL1V8: JP4/2, R6/1\\n  /SEL3V3: JP2/2, R4/1\\n  /SEL5: JP3/2, R5/1\\n  /SEL12: JP1/2, R3/1\\n  /SW: C3/2, D2/1, L1/1, U1/8\\n  /VIN: C1/1, C2/1, D1/1, Q1/2, R8/1, TP1/1, U1/7\\n  /VIN_FUSED: F1/2, Q1/3\\n  /VOUT: C4/1, C5/1, C6/1, J2/2, L1/2, R2/1\\n  Net-(F1-Pad1): F1/1, J1/1\\n  unconnected-(J1-Pad3): J1/3\\n  unconnected-(U1-EN-Pad5): U1/5\\n  unconnected-(U1-NC-Pad2): U1/2\\n  unconnected-(U1-NC-Pad3): U1/3\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "find_wires_crossing_symbols",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 1 wire(s) crossing symbols:\\n  1. Wire (246.38,104.14)\\u2192(246.38,110.49) crosses D3 (Device:LED)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "find_orphaned_wires",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.68,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"No orphaned wires found.\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_schematic_labels",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "netName": "VIN_JACK"
+   },
+   "is_error": false,
+   "seconds": 0.08,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Labels (1):\\n  [net] VIN_JACK at (38.1, 43.18)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "delete_schematic_net_label",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "netName": "VIN_JACK",
+    "position": {
+     "x": 38.1,
+     "y": 43.18
+    }
+   },
+   "is_error": false,
+   "seconds": 0.2,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Deleted net label 'VIN_JACK'\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_net_label",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "netName": "VIN_JACK",
+    "componentRef": "J1",
+    "pinNumber": "1"
+   },
+   "is_error": false,
+   "seconds": 0.82,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"message\\\": \\\"Added net label 'VIN_JACK' at exact pin endpoint J1/1 (38.1, 38.1)\\\",\\n  \\\"actual_position\\\": [\\n    38.1,\\n    38.1\\n  ],\\n  \\\"orientation\\\": 0,\\n  \\\"snapped_to_pin\\\": {\\n    \\\"component\\\": \\\"J1\\\",\\n    \\\"pin\\\": \\\"1\\\"\\n  },\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "edit_schematic_component",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "reference": "F1",
+    "value": "3A hold >=40V (select part)",
+    "footprint": "Fuse:Fuse_Bourns_MF-RG300",
+    "properties": {
+     "Notes": "Placeholder footprint only, not a Bourns MF-RG300 selection; choose a PPTC rated >=40 V and verify its footprint, current and temperature derating."
+    }
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Successfully updated F1: footprint=Fuse:Fuse_Bourns_MF-RG300; value=3A hold >=40V (select part); added=Notes\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_text",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "text": "SELECT EXACTLY ONE BRIDGE BEFORE POWERING. Never leave all open or close multiple.",
+    "position": [
+     30.48,
+     96.52
+    ],
+    "fontSize": 1.2,
+    "bold": true
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Added text 'SELECT EXACTLY ONE BRIDGE BEFORE POWERING. Never leave all open or close multiple.' at (30.48, 96.52)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_text",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "text": "CAUTION: AO3401A VDS 30V is incompatible with 36V input / reverse faults.\nF1 is a mechanical placeholder: select >=40V PPTC and verify footprint.\nVerify connector pinout, current limits, inductor saturation, diode transients and thermals.",
+    "position": [
+     30.48,
+     137.16
+    ],
+    "fontSize": 1.1
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Added text 'CAUTION: AO3401A VDS 30V is incompatible with 36V input / reverse faults.\\nF1 is a mechanical placeholder: select >=40V PPTC and verify footprint.\\nVerify connector pinout, current limits, inductor saturation, diode transients and thermals.' at (30.48, 137.16)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_text",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "text": "Assumed center-positive input. J2: pin 1 GND, pin 2 VOUT.\nVIN must exceed VOUT plus regulator dropout; 12V cannot be obtained from 5.5V input.",
+    "position": [
+     30.48,
+     149.86
+    ],
+    "fontSize": 1.1
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Added text 'Assumed center-positive input. J2: pin 1 GND, pin 2 VOUT.\\nVIN must exceed VOUT plus regulator dropout; 12V cannot be obtained from 5.5V input.' at (30.48, 149.86)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "delete_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "start": {
+     "x": 246.38,
+     "y": 104.14
+    },
+    "end": {
+     "x": 246.38,
+     "y": 110.49
+    }
+   },
+   "is_error": false,
+   "seconds": 0.2,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Deleted wire from (246.38, 104.14) to (246.38, 110.49)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "delete_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "start": {
+     "x": 246.38,
+     "y": 110.49
+    },
+    "end": {
+     "x": 252.73,
+     "y": 110.49
+    }
+   },
+   "is_error": false,
+   "seconds": 0.1,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Deleted wire from (246.38, 110.49) to (252.73, 110.49)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "delete_schematic_wire",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "start": {
+     "x": 252.73,
+     "y": 110.49
+    },
+    "end": {
+     "x": 252.73,
+     "y": 115.57
+    }
+   },
+   "is_error": false,
+   "seconds": 0.1,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Deleted wire from (252.73, 110.49) to (252.73, 115.57)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_net_label",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "componentRef": "D3",
+    "pinNumber": "1",
+    "netName": "LED_K"
+   },
+   "is_error": false,
+   "seconds": 0.35,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"message\\\": \\\"Added net label 'LED_K' at exact pin endpoint D3/1 (246.38, 104.14)\\\",\\n  \\\"actual_position\\\": [\\n    246.38,\\n    104.14\\n  ],\\n  \\\"orientation\\\": 270,\\n  \\\"snapped_to_pin\\\": {\\n    \\\"component\\\": \\\"D3\\\",\\n    \\\"pin\\\": \\\"1\\\"\\n  },\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_net_label",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch",
+    "componentRef": "Q2",
+    "pinNumber": "3",
+    "netName": "LED_K"
+   },
+   "is_error": false,
+   "seconds": 0.55,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"message\\\": \\\"Added net label 'LED_K' at exact pin endpoint Q2/3 (252.73, 115.57000000000001)\\\",\\n  \\\"actual_position\\\": [\\n    252.73,\\n    115.57000000000001\\n  ],\\n  \\\"orientation\\\": 90,\\n  \\\"snapped_to_pin\\\": {\\n    \\\"component\\\": \\\"Q2\\\",\\n    \\\"pin\\\": \\\"3\\\"\\n  },\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "run_erc",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 2.13,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"ERC result: 0 violation(s)\\n  Errors: 0  Warnings: 0  Info: 0\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_schematic_nets",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.9,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Nets (16):\\n  BOOT [2 pin(s)]: U1/1, C3/1\\n  FB [7 pin(s)]: U1/4, R2/2, JP1/1, JP2/1, JP3/1, JP4/1, R7/1\\n  GND [17 pin(s)]: J1/2, R1/2, C1/2, C2/2, U1/6, U1/9, D2/2, C4/2, C5/2, C6/2, J2/1, R3/2, R4/2, R5/2, R6/2, Q2/2\\n  LED_A [2 pin(s)]: D3/2, R8/2\\n  LED_BASE [2 pin(s)]: R7/2, Q2/1\\n  LED_K [2 pin(s)]: Q2/3, D3/1\\n  PFET_GATE [3 pin(s)]: Q1/1, D1/2, R1/1\\n  SEL12 [2 pin(s)]: JP1/2, R3/1\\n  SEL1V8 [2 pin(s)]: JP4/2, R6/1\\n  SEL3V3 [2 pin(s)]: JP2/2, R4/1\\n  SEL5 [2 pin(s)]: JP3/2, R5/1\\n  SW [4 pin(s)]: U1/8, C3/2, D2/1, L1/1\\n  VIN [8 pin(s)]: Q1/2, D1/1, TP1/1, C1/1, C2/1, U1/7, R8/1\\n  VIN_FUSED [2 pin(s)]: F1/2, Q1/3\\n  VIN_JACK [2 pin(s)]: J1/1, F1/1\\n  VOUT [6 pin(s)]: L1/2, C4/1, C5/1, C6/1, J2/2, R2/1\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "generate_netlist",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.26,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"=== Netlist for /home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch ===\\n\\nComponents (34):\\n  C1: 100uF 50V low ESR (Capacitor_SMD:CP_Elec_10x10.5)\\n  C2: 4.7uF 50V X7R (Capacitor_SMD:C_1210_3225Metric)\\n  C3: 10nF 50V (Capacitor_SMD:C_0603_1608Metric)\\n  C4: 100uF 25V low ESR (Capacitor_SMD:CP_Elec_8x10.5)\\n  C5: 100uF 25V low ESR (Capacitor_SMD:CP_Elec_8x10.5)\\n  C6: 1uF 25V X7R (Capacitor_SMD:C_1206_3216Metric)\\n  D1: 5.6V gate clamp (Diode_SMD:D_SOD-123)\\n  D2: SS34 40V 3A (Diode_SMD:D_SMA)\\n  D3: High efficiency LED (LED_SMD:LED_0603_1608Metric)\\n  F1: 3A hold >=40V (select part) (Fuse:Fuse_Bourns_MF-RG300)\\n  H1: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H2: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H3: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  H4: M2 NPTH (MountingHole:MountingHole_2.2mm_M2)\\n  J1: DC-005-5A-2.0-SMT (footprints:DC-005-5A-2.0-SMT)\\n  J2: OUTPUT GND / + (TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal)\\n  JP1: 12V ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP2: 3V3 ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP3: 5V ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  JP4: 1V8 ONLY ONE (Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm)\\n  L1: 47uH MWSA1004S-470MT (footprints:L_Sunlord_MWSA1004S_10x11.5x4mm)\\n  LOGO1: Open hardware (Symbol:OSHW-Logo_5.7x6mm_SilkScreen)\\n  Q1: AO3401A (30V MAX) (Package_TO_SOT_SMD:SOT-23)\\n  Q2: MMBT3904 (Package_TO_SOT_SMD:SOT-23)\\n  R1: 100k (Resistor_SMD:R_0603_1608Metric)\\n  R2: 10k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R3: 1.13k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R4: 5.90k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R5: 3.24k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R6: 21.3k 1% (Resistor_SMD:R_0603_1608Metric)\\n  R7: 1M 1% (Resistor_SMD:R_0603_1608Metric)\\n  R8: 330k (Resistor_SMD:R_0603_1608Metric)\\n  TP1: VIN (TestPoint:TestPoint_Pad_1.5x1.5mm)\\n  U1: TPS5430DDA (Package_SO:TI_SO-PowerPAD-8_ThermalVias)\\n\\nNets (20):\\n  /BOOT: C3/1, U1/1\\n  /FB: JP1/1, JP2/1, JP3/1, JP4/1, R2/2, R7/1, U1/4\\n  /GND: C1/2, C2/2, C4/2, C5/2, C6/2, D2/2, J1/2, J2/1, Q2/2, R1/2, R3/2, R4/2, R5/2, R6/2, U1/6, U1/9\\n  /LED_A: D3/2, R8/2\\n  /LED_BASE: Q2/1, R7/2\\n  /LED_K: D3/1, Q2/3\\n  /PFET_GATE: D1/2, Q1/1, R1/1\\n  /SEL1V8: JP4/2, R6/1\\n  /SEL3V3: JP2/2, R4/1\\n  /SEL5: JP3/2, R5/1\\n  /SEL12: JP1/2, R3/1\\n  /SW: C3/2, D2/1, L1/1, U1/8\\n  /VIN: C1/1, C2/1, D1/1, Q1/2, R8/1, TP1/1, U1/7\\n  /VIN_FUSED: F1/2, Q1/3\\n  /VIN_JACK: F1/1, J1/1\\n  /VOUT: C4/1, C5/1, C6/1, J2/2, L1/2, R2/1\\n  unconnected-(J1-Pad3): J1/3\\n  unconnected-(U1-EN-Pad5): U1/5\\n  unconnected-(U1-NC-Pad2): U1/2\\n  unconnected-(U1-NC-Pad3): U1/3\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "validate_schematic",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.27,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"valid\\\": true,\\n  \\\"path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch\\\",\\n  \\\"message\\\": \\\"b36.kicad_sch is valid\\\",\\n  \\\"errorCount\\\": 0,\\n  \\\"warningCount\\\": 0,\\n  \\\"issues\\\": [],\\n  \\\"kicadCli\\\": {\\n    \\\"ran\\\": true,\\n    \\\"ok\\\": true,\\n    \\\"exitCode\\\": 0,\\n    \\\"output\\\": \\\"Successfully saved schematic file using the latest format\\\"\\n  },\\n  \\\"componentCount\\\": 36,\\n  \\\"semanticChecksRan\\\": true,\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "find_wires_crossing_symbols",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 wire(s) crossing symbols:\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "find_orphaned_wires",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.67,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"No orphaned wires found.\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_floating_labels",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b36/run9/b36.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.72,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"No floating labels found.\", \"annotations\": null, \"meta\": null}]}"
+  }
+ ],
+ "model_calls": [
+  {
+   "seconds": 8.28,
+   "input_tokens": 15881,
+   "cached_input_tokens": 0,
+   "output_tokens": 312
+  },
+  {
+   "seconds": 8.26,
+   "input_tokens": 17097,
+   "cached_input_tokens": 15878,
+   "output_tokens": 402
+  },
+  {
+   "seconds": 22.94,
+   "input_tokens": 22534,
+   "cached_input_tokens": 17094,
+   "output_tokens": 1227
+  },
+  {
+   "seconds": 13.51,
+   "input_tokens": 25028,
+   "cached_input_tokens": 22531,
+   "output_tokens": 551
+  },
+  {
+   "seconds": 12.18,
+   "input_tokens": 27092,
+   "cached_input_tokens": 25025,
+   "output_tokens": 558
+  },
+  {
+   "seconds": 40.46,
+   "input_tokens": 28331,
+   "cached_input_tokens": 27089,
+   "output_tokens": 2858
+  },
+  {
+   "seconds": 5.74,
+   "input_tokens": 31281,
+   "cached_input_tokens": 28328,
+   "output_tokens": 293
+  },
+  {
+   "seconds": 6.39,
+   "input_tokens": 38702,
+   "cached_input_tokens": 31278,
+   "output_tokens": 331
+  },
+  {
+   "seconds": 7.36,
+   "input_tokens": 43237,
+   "cached_input_tokens": 38699,
+   "output_tokens": 389
+  },
+  {
+   "seconds": 4.03,
+   "input_tokens": 44536,
+   "cached_input_tokens": 43234,
+   "output_tokens": 206
+  },
+  {
+   "seconds": 4.45,
+   "input_tokens": 45583,
+   "cached_input_tokens": 44533,
+   "output_tokens": 145
+  },
+  {
+   "seconds": 3.25,
+   "input_tokens": 45795,
+   "cached_input_tokens": 45580,
+   "output_tokens": 82
+  },
+  {
+   "seconds": 3.51,
+   "input_tokens": 45944,
+   "cached_input_tokens": 45792,
+   "output_tokens": 82
+  },
+  {
+   "seconds": 2.6,
+   "input_tokens": 46093,
+   "cached_input_tokens": 45941,
+   "output_tokens": 75
+  },
+  {
+   "seconds": 5.57,
+   "input_tokens": 46219,
+   "cached_input_tokens": 46090,
+   "output_tokens": 189
+  },
+  {
+   "seconds": 3.76,
+   "input_tokens": 46491,
+   "cached_input_tokens": 46216,
+   "output_tokens": 91
+  },
+  {
+   "seconds": 3.67,
+   "input_tokens": 46669,
+   "cached_input_tokens": 46488,
+   "output_tokens": 91
+  },
+  {
+   "seconds": 3.38,
+   "input_tokens": 46847,
+   "cached_input_tokens": 46666,
+   "output_tokens": 72
+  },
+  {
+   "seconds": 2.52,
+   "input_tokens": 47087,
+   "cached_input_tokens": 46844,
+   "output_tokens": 81
+  },
+  {
+   "seconds": 18.5,
+   "input_tokens": 47224,
+   "cached_input_tokens": 47084,
+   "output_tokens": 593
+  },
+  {
+   "seconds": 4.29,
+   "input_tokens": 49648,
+   "cached_input_tokens": 47221,
+   "output_tokens": 82
+  },
+  {
+   "seconds": 8.13,
+   "input_tokens": 49797,
+   "cached_input_tokens": 49645,
+   "output_tokens": 125
+  },
+  {
+   "seconds": 4.09,
+   "input_tokens": 49974,
+   "cached_input_tokens": 49794,
+   "output_tokens": 73
+  },
+  {
+   "seconds": 8.77,
+   "input_tokens": 50216,
+   "cached_input_tokens": 49971,
+   "output_tokens": 236
+  },
+  {
+   "seconds": 18.35,
+   "input_tokens": 50530,
+   "cached_input_tokens": 50213,
+   "output_tokens": 311
+  },
+  {
+   "seconds": 5.28,
+   "input_tokens": 50916,
+   "cached_input_tokens": 50527,
+   "output_tokens": 134
+  },
+  {
+   "seconds": 10.59,
+   "input_tokens": 51168,
+   "cached_input_tokens": 50913,
+   "output_tokens": 118
+  },
+  {
+   "seconds": 13.49,
+   "input_tokens": 51388,
+   "cached_input_tokens": 51165,
+   "output_tokens": 256
+  },
+  {
+   "seconds": 7.21,
+   "input_tokens": 51711,
+   "cached_input_tokens": 51385,
+   "output_tokens": 82
+  },
+  {
+   "seconds": 15.5,
+   "input_tokens": 51860,
+   "cached_input_tokens": 51708,
+   "output_tokens": 82
+  },
+  {
+   "seconds": 5.99,
+   "input_tokens": 52009,
+   "cached_input_tokens": 51857,
+   "output_tokens": 72
+  },
+  {
+   "seconds": 5.55,
+   "input_tokens": 52249,
+   "cached_input_tokens": 52006,
+   "output_tokens": 72
+  },
+  {
+   "seconds": 8.96,
+   "input_tokens": 52497,
+   "cached_input_tokens": 52246,
+   "output_tokens": 447
+  },
+  {
+   "seconds": 23.18,
+   "input_tokens": 55432,
+   "cached_input_tokens": 52494,
+   "output_tokens": 760
+  }
+ ],
+ "cleared_results": 0,
+ "tools_offered": [
+  "add_library_symbol_property",
+  "add_no_connect",
+  "add_schematic_component",
+  "add_schematic_net_label",
+  "add_schematic_text",
+  "add_schematic_wire",
+  "add_symbol_property",
+  "annotate_schematic",
+  "autoplace_schematic_fields",
+  "batch_add_and_connect",
+  "batch_add_components",
+  "batch_add_no_connects",
+  "batch_connect",
+  "batch_edit_schematic_components",
+  "batch_list_symbol_pins",
+  "batch_set_schematic_property_positions",
+  "connect_passthrough",
+  "connect_to_net",
+  "create_project",
+  "create_schematic",
+  "create_symbol",
+  "delete_schematic_component",
+  "delete_schematic_net_label",
+  "delete_schematic_wire",
+  "delete_symbol",
+  "edit_schematic_component",
+  "export_schematic_pdf",
+  "export_schematic_svg",
+  "export_symbol",
+  "find_duplicate_symbols",
+  "find_orphaned_wires",
+  "find_overlapping_elements",
+  "find_wires_crossing_symbols",
+  "generate_netlist",
+  "get_elements_in_region",
+  "get_footprint_info",
+  "get_net_at_point",
+  "get_net_connections",
+  "get_project_info",
+  "get_schematic_component",
+  "get_schematic_pin_locations",
+  "get_schematic_view",
+  "get_schematic_view_region",
+  "get_symbol_info",
+  "get_wire_connections",
+  "import_symbol",
+  "lint_offgrid",
+  "lint_schematic_cosmetic",
+  "list_floating_labels",
+  "list_footprint_libraries",
+  "list_libraries",
+  "list_library_footprints",
+  "list_library_symbols",
+  "list_library_table",
+  "list_project_files",
+  "list_schematic_components",
+  "list_schematic_labels",
+  "list_schematic_nets",
+  "list_schematic_texts",
+  "list_schematic_wires",
+  "list_symbol_libraries",
+  "list_symbol_pins",
+  "list_symbols_in_library",
+  "move_schematic_component",
+  "move_schematic_net_label",
+  "open_project",
+  "read_project_file",
+  "register_footprint_library",
+  "register_symbol_library",
+  "remove_library_table_entry",
+  "remove_schematic_component_property",
+  "rename_symbol",
+  "repair_flat_symbols",
+  "replace_instance_lib_ids",
+  "replace_schematic_component",
+  "rotate_schematic_component",
+  "run_erc",
+  "save_project",
+  "search_footprints",
+  "search_symbols",
+  "set_library_table_uri",
+  "set_schematic_component_property",
+  "set_schematic_property_position",
+  "set_symbol_pin_type",
+  "snap_to_grid",
+  "suggest_schematic_declutter",
+  "update_symbol_from_library",
+  "validate_schematic",
+  "validate_symbol_library"
+ ],
+ "task_id": "b36"
+}

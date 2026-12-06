@@ -1,0 +1,1456 @@
+{
+ "question": "Create a new KiCad project named b25 in the project directory and draw its schematic for the following request.\n\nBuild a passive M.2 M-key to OCuLink x4 adapter. Carry all four PCIe TX and RX lane pairs with lane order and polarity preserved, without a redriver. Feed the OCuLink 3.3 V activity supplies from M.2 through separate 0 ohm links with local bypassing; do not derive a 5 V supply.\nInclude alternative 0 ohm stuffing links for endpoint versus root-port use: M.2 contacts 53/55 can go to OCuLink VSP1/VSP2 (A12/A13), or respectively PERST/CPRSNT (B12/B13). M.2 PERST# can go to OCuLink PERST or VSP1. M.2 PEWAKE# goes through a link to CWAKE, with another link allowing CWAKE to reach B10. Strap M.2 CLKREQ# low through a 0 ohm resistor. Expose reset, wake and cable presence on test pads. Show the alternative links as separate components with assembly options so conflicting routes need not be populated together.\nNo custom connector library is supplied. If needed, define an OCuLink module symbol using this interface: A3/A4, A6/A7, A15/A16, A18/A19 = RX lanes 0-3 (+/-); the corresponding B contacts = TX lanes 0-3 (+/-). A1/B21 are the RX/TX activity 3.3 V supplies, A10 CWAKE, A12/A13 VSP1/VSP2, B12 PERST, B13 CPRSNT, B9/B10 SCL/SDA, A21/B1 unpowered 5 V, A9 unused. Ground A2, A5, A8, A11, A14, A17, A20, the matching B contacts and shield. Use the standard M.2 M-key pinout at the other end.\nLocal dependencies: No project-local libraries are supplied. Use standard KiCad parts where available; define missing module/connector symbols from the interfaces specified above.",
+ "output_dir": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8",
+ "model": "gpt-6.1-terra",
+ "answer": "Created the **b25** project and [schematic](</home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch>).\n\nThe netlist check confirms all four lane pairs, separate bypassed 3.3 V activity feeds, control links, test pads and grounds. The 5 V contacts are unpowered.\n\n**Assembly:** R3, R4, R7 and R9 are the default control links; R5, R6, R8 and R10 are marked DNP in their values and assembly properties. Those markings are **not native KiCad DNP flags**. Check the stuffing notes before assembly: conflicting links can short REFCLK to PERST.\n\n**Remaining checks:**\n- ERC reports **0 errors and 1 warning**: the OCuLink symbol still differs from its library copy after a refresh.\n- The project-local OCuLink symbol was created from the supplied interface. Check its pinout against the chosen connector; its footprint is unassigned.\n- Confirm clock, AC-coupling and cable compatibility for the intended endpoint or root-port configuration.",
+ "schematic": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+ "stop_reason": "done",
+ "error": null,
+ "turns": 13,
+ "input_tokens": 377237,
+ "cached_input_tokens": 334703,
+ "output_tokens": 7902,
+ "seconds": 172.21,
+ "tool_calls": [
+  {
+   "name": "list_project_files",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": []}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "M.2",
+    "limit": 50
+   },
+   "is_error": false,
+   "seconds": 19.51,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 5 symbols matching \\\"M.2\\\":\\n\\nConnector:Bus_M.2_Socket_A | M.2 Socket 1-DP Mechanical Key A\\nConnector:Bus_M.2_Socket_B | M.2 Socket 2 Mechanical Key B\\nConnector:Bus_M.2_Socket_E | M.2 Socket 1-SD Mechanical Key E\\nConnector:Bus_M.2_Socket_M | M.2 Socket 3 Mechanical Key M\\nMCU_Module:OPOS6UL_NANO | NXP i.MX6ULL/i.MX6UL, 256 or 512 MB RAM, industrial SoM computer, M.2M (NGFF)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_symbols",
+   "arguments": {
+    "query": "OCuLink",
+    "limit": 30
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"No symbols found matching \\\"OCuLink\\\"\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "batch_list_symbol_pins",
+   "arguments": {
+    "symbols": [
+     "Device:R",
+     "Device:C",
+     "Connector:TestPoint",
+     "power:PWR_FLAG"
+    ],
+    "compact": true
+   },
+   "is_error": false,
+   "seconds": 0.09,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Device:R \\u2014 2 pin(s), symmetric | body 2.54\\u00d710.16mm\\nDevice:C \\u2014 2 pin(s), symmetric | body 2.54\\u00d710.16mm\\nConnector:TestPoint \\u2014 1 pin(s) | body 2.54\\u00d72.54mm:\\n    Pin 1 (1) \\u2014 type: passive at (0,0) angle=90\\npower:PWR_FLAG \\u2014 1 pin(s) | body 2.54\\u00d72.54mm:\\n    Pin 1 () \\u2014 type: power_out at (0,0) angle=90\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_symbol_info",
+   "arguments": {
+    "symbol": "Connector:Bus_M.2_Socket_M"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Symbol: Connector:Bus_M.2_Socket_M\\nValue: Bus_M.2_Socket_M\\nDescription: M.2 Socket 3 Mechanical Key M\\nDatasheet: https://web.archive.org/web/20200613074028/http://read.pudn.com/downloads794/doc/project/3133918/PCIe_M.2_Electromechanical_Spec_Rev1.0_Final_11012013_RS_Clean.pdf#page=155\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_symbol_pins",
+   "arguments": {
+    "symbol": "Connector:Bus_M.2_Socket_M"
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Connector:Bus_M.2_Socket_M \\u2014 67 pin(s):\\n  Pin 1 (GND) \\u2014 type: power_in\\n  Pin 2 (3.3V) \\u2014 type: power_in\\n  Pin 3 (GND) \\u2014 type: passive\\n  Pin 4 (3.3V) \\u2014 type: passive\\n  Pin 5 (PERn3) \\u2014 type: input\\n  Pin 6 (NC) \\u2014 type: no_connect\\n  Pin 7 (PERp3) \\u2014 type: input\\n  Pin 8 (NC) \\u2014 type: no_connect\\n  Pin 9 (GND) \\u2014 type: passive\\n  Pin 10 (DAS/~{DSS}/~{LED1}) \\u2014 type: bidirectional\\n  Pin 11 (PETn3) \\u2014 type: output\\n  Pin 12 (3.3V) \\u2014 type: passive\\n  Pin 13 (PETp3) \\u2014 type: output\\n  Pin 14 (3.3V) \\u2014 type: passive\\n  Pin 15 (GND) \\u2014 type: passive\\n  Pin 16 (3.3V) \\u2014 type: passive\\n  Pin 17 (PERn2) \\u2014 type: input\\n  Pin 18 (3.3V) \\u2014 type: passive\\n  Pin 19 (PERp2) \\u2014 type: input\\n  Pin 20 (NC) \\u2014 type: no_connect\\n  Pin 21 (GND) \\u2014 type: passive\\n  Pin 22 (NC) \\u2014 type: no_connect\\n  Pin 23 (PETn2) \\u2014 type: output\\n  Pin 24 (NC) \\u2014 type: no_connect\\n  Pin 25 (PETp2) \\u2014 type: output\\n  Pin 26 (NC) \\u2014 type: no_connect\\n  Pin 27 (GND) \\u2014 type: passive\\n  Pin 28 (NC) \\u2014 type: no_connect\\n  Pin 29 (PERn1) \\u2014 type: input\\n  Pin 30 (NC) \\u2014 type: no_connect\\n  Pin 31 (PERp1) \\u2014 type: input\\n  Pin 32 (NC) \\u2014 type: no_connect\\n  Pin 33 (GND) \\u2014 type: passive\\n  Pin 34 (NC) \\u2014 type: no_connect\\n  Pin 35 (PETn1) \\u2014 type: output\\n  Pin 36 (NC) \\u2014 type: no_connect\\n  Pin 37 (PETp1) \\u2014 type: output\\n  Pin 38 (DEVSLP) \\u2014 type: output\\n  Pin 39 (GND) \\u2014 type: passive\\n  Pin 40 (NC) \\u2014 type: no_connect\\n  Pin 41 (PERn0/SATA-B+) \\u2014 type: input\\n  Pin 42 (NC) \\u2014 type: no_connect\\n  Pin 43 (PERp0/SATA-B-) \\u2014 type: input\\n  Pin 44 (NC) \\u2014 type: no_connect\\n  Pin 45 (GND) \\u2014 type: passive\\n  Pin 46 (NC) \\u2014 type: no_connect\\n  Pin 47 (PETn0/SATA-A-) \\u2014 type: output\\n  Pin 48 (NC) \\u2014 type: no_connect\\n  Pin 49 (PETp0/SATA-A+) \\u2014 type: output\\n  Pin 50 (~{PERST}) \\u2014 type: output\\n  Pin 51 (GND) \\u2014 type: passive\\n  Pin 52 (~{CLKREQ}) \\u2014 type: bidirectional\\n  Pin 53 (REFCLKn) \\u2014 type: output\\n  Pin 54 (~{PEWAKE}) \\u2014 type: bidirectional\\n  Pin 55 (REFCLKp) \\u2014 type: output\\n  Pin 56 (NC) \\u2014 type: no_connect\\n  Pin 57 (GND) \\u2014 type: passive\\n  Pin 58 (NC) \\u2014 type: no_connect\\n  Pin 67 (NC) \\u2014 type: no_connect\\n  Pin 68 (SUSCLK) \\u2014 type: output\\n  Pin 69 (PEDET) \\u2014 type: passive\\n  Pin 70 (3.3V) \\u2014 type: passive\\n  Pin 71 (GND) \\u2014 type: passive\\n  Pin 72 (3.3V) \\u2014 type: passive\\n  Pin 73 (GND) \\u2014 type: passive\\n  Pin 74 (3.3V) \\u2014 type: passive\\n  Pin 75 (GND) \\u2014 type: passive\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "M.2",
+    "limit": 50
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 50 matching footprints:\\nButton_Switch_SMD:SW_SPDT_PCM12\\nButton_Switch_SMD:SW_Push_1P1T-SH_NO_CK_KMR2xxG\\nButton_Switch_SMD:SW_SPST_CK_KMS2xxGP\\nButton_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2\\nButton_Switch_SMD:SW_SPST_CK_KMS2xxG\\nButton_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q\\nConnector_Card:nanoSIM_Hinged_CUI_NSIM-2-C\\nConnector_Hirose:Hirose_DF63M-2P-3.96DSA_1x02_P3.96mm_Vertical\\nConnector_JST:JST_GH_SM12B-GHS-TB_1x12-1MP_P1.25mm_Horizontal\\nConnector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal\\nConnector_JST:JST_SH_SM12B-SRSS-TB_1x12-1MP_P1.00mm_Horizontal\\nConnector_JST:JST_GH_BM12B-GHS-TBT_1x12-1MP_P1.25mm_Vertical\\nConnector_JST:JST_SUR_SM02B-SURS-TF_1x02-1MP_P0.80mm_Horizontal\\nConnector_JST:JST_SFH_SM02B-SFHRS-TF_1x02-1MP_P4.20mm_Horizontal\\nConnector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal\\nConnector_JST:JST_GH_BM02B-GHS-TBT_1x02-1MP_P1.25mm_Vertical\\nConnector_JST:JST_SUR_BM02B-SURS-TF_1x02-1MP_P0.80mm_Vertical\\nConnector_JST:JST_SUR_SM12B-SURS-TF_1x12-1MP_P0.80mm_Horizontal\\nConnector_JST:JST_SHL_SM02B-SHLS-TF_1x02-1MP_P1.00mm_Horizontal\\nConnector_JST:JST_ZE_BM12B-ZESS-TBT_1x12-1MP_P1.50mm_Vertical\\nConnector_JST:JST_SH_BM12B-SRSS-TB_1x12-1MP_P1.00mm_Vertical\\nConnector_JST:JST_SHL_SM22B-SHLS-TF_1x22-1MP_P1.00mm_Horizontal\\nConnector_JST:JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical\\nConnector_JST:JST_SHL_SM12B-SHLS-TF_1x12-1MP_P1.00mm_Horizontal\\nConnector_JST:JST_ACH_BM02B-ACHSS-GAN-ETF_1x02-1MP_P1.20mm_Vertical\\nConnector_JST:JST_SUR_SM22B-SURS-TF_1x22-1MP_P0.80mm_Horizontal\\nConnector_JST:JST_ZE_SM12B-ZESS-TB_1x12-1MP_P1.50mm_Horizontal\\nConnector_JST:JST_SUR_BM12B-SURS-TF_1x12-1MP_P0.80mm_Vertical\\nConnector_JST:JST_ZE_BM02B-ZESS-TBT_1x02-1MP_P1.50mm_Vertical\\nConnector_JST:JST_LEA_SM02B-LEASS-TF_1x02-1MP_P4.20mm_Horizontal\\nConnector_JST:JST_ZE_SM02B-ZESS-TB_1x02-1MP_P1.50mm_Horizontal\\nConnector_Molex:Molex_Pico-EZmate_Slim_202656-0021_1x02-1MP_P1.20mm_Vertical\\nConnector_PCBEdge:M.2_3042-xx-B\\nConnector_PCBEdge:M.2_22110-xx-M\\nConnector_PCBEdge:M.2_2260-xx-M\\nConnector_PCBEdge:M.2_2242-xx-M\\nConnector_PCBEdge:M.2_2280-xx-M\\nConnector_PCBEdge:M.2_3030-xx-A\\nConnector_PCBEdge:M.2_22110-xx-B\\nConnector_PCBEdge:M.2_2260-xx-B\\nConnector_PCBEdge:SODIMM-200_1.8V_Card_edge\\nConnector_PCBEdge:TE_M.2_M_2x38-1MP_P0.5mm\\nConnector_PCBEdge:M.2_2230-xx-E\\nConnector_PCBEdge:SODIMM-260_DDR4_H4.0-5.2_OrientationStd_Socket\\nConnector_PCBEdge:M.2_2280-xx-B\\nConnector_PCBEdge:M.2_3030-xx-E\\nConnector_PCBEdge:M.2_2242-xx-B\\nConnector_PCBEdge:M.2_2230-xx-B\\nConnector_PCBEdge:TE_M.2_B_2x38-1MP_P0.5mm\\nConnector_PCBEdge:TE_M.2_A_2x38-1MP_P0.5mm\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "search_footprints",
+   "arguments": {
+    "search_term": "OCuLink",
+    "limit": 50
+   },
+   "is_error": false,
+   "seconds": 0.04,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 matching footprints:\\n\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "create_project",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8",
+    "name": "b25"
+   },
+   "is_error": false,
+   "seconds": 0.07,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"message\\\": \\\"Created project: b25\\\",\\n  \\\"project\\\": {\\n    \\\"name\\\": \\\"b25\\\",\\n    \\\"path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_pro\\\",\\n    \\\"boardPath\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_pcb\\\",\\n    \\\"schematicPath\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch\\\"\\n  },\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false,\\n  \\\"sessionBackend\\\": \\\"swig\\\"\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "create_symbol",
+   "arguments": {
+    "libraryPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25_connectors.kicad_sym",
+    "name": "OCuLink_x4_Module",
+    "referencePrefix": "J",
+    "description": "OCuLink x4 module interface per supplied contact assignment; verify against selected physical connector",
+    "pins": [
+     {
+      "name": "RX_ACT_3V3",
+      "number": "A1",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 25.4,
+       "angle": 0
+      }
+     },
+     {
+      "name": "GND",
+      "number": "A2",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 22.86,
+       "angle": 0
+      }
+     },
+     {
+      "name": "RX0+",
+      "number": "A3",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 20.32,
+       "angle": 0
+      }
+     },
+     {
+      "name": "RX0-",
+      "number": "A4",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 17.78,
+       "angle": 0
+      }
+     },
+     {
+      "name": "GND",
+      "number": "A5",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 15.24,
+       "angle": 0
+      }
+     },
+     {
+      "name": "RX1+",
+      "number": "A6",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 12.7,
+       "angle": 0
+      }
+     },
+     {
+      "name": "RX1-",
+      "number": "A7",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 10.16,
+       "angle": 0
+      }
+     },
+     {
+      "name": "GND",
+      "number": "A8",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 7.62,
+       "angle": 0
+      }
+     },
+     {
+      "name": "UNUSED",
+      "number": "A9",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 5.08,
+       "angle": 0
+      }
+     },
+     {
+      "name": "CWAKE",
+      "number": "A10",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 2.54,
+       "angle": 0
+      }
+     },
+     {
+      "name": "GND",
+      "number": "A11",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": 0,
+       "angle": 0
+      }
+     },
+     {
+      "name": "VSP1",
+      "number": "A12",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -2.54,
+       "angle": 0
+      }
+     },
+     {
+      "name": "VSP2",
+      "number": "A13",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -5.08,
+       "angle": 0
+      }
+     },
+     {
+      "name": "GND",
+      "number": "A14",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -7.62,
+       "angle": 0
+      }
+     },
+     {
+      "name": "RX2+",
+      "number": "A15",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -10.16,
+       "angle": 0
+      }
+     },
+     {
+      "name": "RX2-",
+      "number": "A16",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -12.7,
+       "angle": 0
+      }
+     },
+     {
+      "name": "GND",
+      "number": "A17",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -15.24,
+       "angle": 0
+      }
+     },
+     {
+      "name": "RX3+",
+      "number": "A18",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -17.78,
+       "angle": 0
+      }
+     },
+     {
+      "name": "RX3-",
+      "number": "A19",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -20.32,
+       "angle": 0
+      }
+     },
+     {
+      "name": "GND",
+      "number": "A20",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -22.86,
+       "angle": 0
+      }
+     },
+     {
+      "name": "5V_UNPOWERED",
+      "number": "A21",
+      "type": "passive",
+      "at": {
+       "x": -15.24,
+       "y": -25.4,
+       "angle": 0
+      }
+     },
+     {
+      "name": "5V_UNPOWERED",
+      "number": "B1",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 25.4,
+       "angle": 180
+      }
+     },
+     {
+      "name": "GND",
+      "number": "B2",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 22.86,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX0+",
+      "number": "B3",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 20.32,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX0-",
+      "number": "B4",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 17.78,
+       "angle": 180
+      }
+     },
+     {
+      "name": "GND",
+      "number": "B5",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 15.24,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX1+",
+      "number": "B6",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 12.7,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX1-",
+      "number": "B7",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 10.16,
+       "angle": 180
+      }
+     },
+     {
+      "name": "GND",
+      "number": "B8",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 7.62,
+       "angle": 180
+      }
+     },
+     {
+      "name": "SCL",
+      "number": "B9",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 5.08,
+       "angle": 180
+      }
+     },
+     {
+      "name": "SDA",
+      "number": "B10",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 2.54,
+       "angle": 180
+      }
+     },
+     {
+      "name": "GND",
+      "number": "B11",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": 0,
+       "angle": 180
+      }
+     },
+     {
+      "name": "PERST",
+      "number": "B12",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -2.54,
+       "angle": 180
+      }
+     },
+     {
+      "name": "CPRSNT",
+      "number": "B13",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -5.08,
+       "angle": 180
+      }
+     },
+     {
+      "name": "GND",
+      "number": "B14",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -7.62,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX2+",
+      "number": "B15",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -10.16,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX2-",
+      "number": "B16",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -12.7,
+       "angle": 180
+      }
+     },
+     {
+      "name": "GND",
+      "number": "B17",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -15.24,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX3+",
+      "number": "B18",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -17.78,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX3-",
+      "number": "B19",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -20.32,
+       "angle": 180
+      }
+     },
+     {
+      "name": "GND",
+      "number": "B20",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -22.86,
+       "angle": 180
+      }
+     },
+     {
+      "name": "TX_ACT_3V3",
+      "number": "B21",
+      "type": "passive",
+      "at": {
+       "x": 15.24,
+       "y": -25.4,
+       "angle": 180
+      }
+     },
+     {
+      "name": "SHIELD",
+      "number": "SH",
+      "type": "passive",
+      "at": {
+       "x": 0,
+       "y": -30.48,
+       "angle": 90
+      }
+     }
+    ],
+    "rectangles": [
+     {
+      "x1": -10.16,
+      "y1": 27.94,
+      "x2": 10.16,
+      "y2": -27.94
+     }
+    ]
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"library_path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25_connectors.kicad_sym\\\",\\n  \\\"symbol_name\\\": \\\"OCuLink_x4_Module\\\",\\n  \\\"pin_count\\\": 43,\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_footprint_info",
+   "arguments": {
+    "library_name": "Connector_PCBEdge",
+    "footprint_name": "M.2_2242-xx-M"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Footprint: M.2_2242-xx-M\\nLibrary: Connector_PCBEdge\\nDescription: M.2 card edge connector, https://web.archive.org/web/20210118201723/http://read.pudn.com/downloads794/doc/project/3133918/PCIe_M.2_Electromechanical_Spec_Rev1.0_Final_11012013_RS_Clean.pdf\\nKeywords: Connector PCBEdge M.2_2242-xx-M\\n67 pads: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 67, 68, 69, 70, 71, 72, 73, 74, 75\\n  pad 1: connect roundrect\\n  pad 2: connect roundrect\\n  pad 3: connect roundrect\\n  pad 4: connect roundrect\\n  pad 5: connect roundrect\\n  pad 6: connect roundrect\\n  pad 7: connect roundrect\\n  pad 8: connect roundrect\\n  pad 9: connect roundrect\\n  pad 10: connect roundrect\\n  pad 11: connect roundrect\\n  pad 12: connect roundrect\\n  pad 13: connect roundrect\\n  pad 14: connect roundrect\\n  pad 15: connect roundrect\\n  pad 16: connect roundrect\\n  pad 17: connect roundrect\\n  pad 18: connect roundrect\\n  pad 19: connect roundrect\\n  pad 20: connect roundrect\\n  pad 21: connect roundrect\\n  pad 22: connect roundrect\\n  pad 23: connect roundrect\\n  pad 24: connect roundrect\\n  pad 25: connect roundrect\\n  pad 26: connect roundrect\\n  pad 27: connect roundrect\\n  pad 28: connect roundrect\\n  pad 29: connect roundrect\\n  pad 30: connect roundrect\\n  pad 31: connect roundrect\\n  pad 32: connect roundrect\\n  pad 33: connect roundrect\\n  pad 34: connect roundrect\\n  pad 35: connect roundrect\\n  pad 36: connect roundrect\\n  pad 37: connect roundrect\\n  pad 38: connect roundrect\\n  pad 39: connect roundrect\\n  pad 40: connect roundrect\\n  pad 41: connect roundrect\\n  pad 42: connect roundrect\\n  pad 43: connect roundrect\\n  pad 44: connect roundrect\\n  pad 45: connect roundrect\\n  pad 46: connect roundrect\\n  pad 47: connect roundrect\\n  pad 48: connect roundrect\\n  pad 49: connect roundrect\\n  pad 50: connect roundrect\\n  pad 51: connect roundrect\\n  pad 52: connect roundrect\\n  pad 53: connect roundrect\\n  pad 54: connect roundrect\\n  pad 55: connect roundrect\\n  pad 56: connect roundrect\\n  pad 57: connect roundrect\\n  pad 58: connect roundrect\\n  pad 67: connect roundrect\\n  pad 68: connect roundrect\\n  pad 69: connect roundrect\\n  pad 70: connect roundrect\\n  pad 71: connect roundrect\\n  pad 72: connect roundrect\\n  pad 73: connect roundrect\\n  pad 74: connect roundrect\\n  pad 75: connect roundrect\\nLayers used: B.CrtYd, B.Cu, B.Mask, Cmts.User, Dwgs.User, Edge.Cuts, F.CrtYd, F.Cu, F.Fab, F.Mask, F.SilkS\\nCourtyard size: 22.1mm x 4.2mm\\nAttributes: {\\\"type\\\":\\\"exclude_from_pos_files\\\",\\\"board_only\\\":false,\\\"exclude_from_pos_files\\\":true,\\\"exclude_from_bom\\\":true}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_project_info",
+   "arguments": {},
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"project\\\": {\\n    \\\"name\\\": \\\"b25\\\",\\n    \\\"path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_pcb\\\",\\n    \\\"title\\\": \\\"b25\\\",\\n    \\\"date\\\": \\\"2026-11-24\\\",\\n    \\\"revision\\\": \\\"\\\",\\n    \\\"company\\\": \\\"\\\",\\n    \\\"comment1\\\": \\\"\\\",\\n    \\\"comment2\\\": \\\"\\\",\\n    \\\"comment3\\\": \\\"\\\",\\n    \\\"comment4\\\": \\\"\\\"\\n  },\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "register_symbol_library",
+   "arguments": {
+    "libraryPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25_connectors.kicad_sym",
+    "libraryName": "b25_connectors",
+    "scope": "project",
+    "projectPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_pro"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"already_registered\\\": false,\\n  \\\"table_path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/sym-lib-table\\\",\\n  \\\"library_name\\\": \\\"b25_connectors\\\",\\n  \\\"uri\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25_connectors.kicad_sym\\\",\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_project_files",
+   "arguments": {
+    "path": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [\"b25.kicad_pcb\", \"b25.kicad_pro\", \"b25.kicad_sch\", \"b25_connectors.kicad_sym\", \"sym-lib-table\"]}"
+  },
+  {
+   "name": "validate_symbol_library",
+   "arguments": {
+    "libraryPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25_connectors.kicad_sym"
+   },
+   "is_error": false,
+   "seconds": 0.22,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"valid\\\": true,\\n  \\\"path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25_connectors.kicad_sym\\\",\\n  \\\"message\\\": \\\"b25_connectors.kicad_sym is valid\\\",\\n  \\\"errorCount\\\": 0,\\n  \\\"warningCount\\\": 0,\\n  \\\"issues\\\": [],\\n  \\\"kicadCli\\\": {\\n    \\\"ran\\\": true,\\n    \\\"ok\\\": true,\\n    \\\"exitCode\\\": 0,\\n    \\\"output\\\": \\\"Saving symbol library in updated format\\\"\\n  },\\n  \\\"symbolCount\\\": 1,\\n  \\\"semanticChecksRan\\\": true,\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "batch_list_symbol_pins",
+   "arguments": {
+    "symbols": [
+     "Connector:Bus_M.2_Socket_M",
+     "Device:R",
+     "Device:C"
+    ],
+    "compact": true
+   },
+   "is_error": false,
+   "seconds": 0.06,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Connector:Bus_M.2_Socket_M \\u2014 67 pin(s) | body 53.34\\u00d799.06mm:\\n    Pin 1 (GND) \\u2014 type: power_in at (0,-48.26) angle=90\\n    Pin 2 (3.3V) \\u2014 type: power_in at (0,48.26) angle=270\\n    Pin 3 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 4 (3.3V) \\u2014 type: passive at (0,48.26) angle=270\\n    Pin 5 (PERn3) \\u2014 type: input at (-25.4,-5.08) angle=0\\n    Pin 6 (NC) \\u2014 type: no_connect at (22.86,-2.54) angle=180\\n    Pin 7 (PERp3) \\u2014 type: input at (-25.4,-2.54) angle=0\\n    Pin 8 (NC) \\u2014 type: no_connect at (22.86,0) angle=180\\n    Pin 9 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 10 (DAS/~{DSS}/~{LED1}) \\u2014 type: bidirectional at (25.4,-10.16) angle=180\\n    Pin 11 (PETn3) \\u2014 type: output at (-25.4,0) angle=0\\n    Pin 12 (3.3V) \\u2014 type: passive at (0,48.26) angle=270\\n    Pin 13 (PETp3) \\u2014 type: output at (-25.4,2.54) angle=0\\n    Pin 14 (3.3V) \\u2014 type: passive at (0,48.26) angle=270\\n    Pin 15 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 16 (3.3V) \\u2014 type: passive at (0,48.26) angle=270\\n    Pin 17 (PERn2) \\u2014 type: input at (-25.4,5.08) angle=0\\n    Pin 18 (3.3V) \\u2014 type: passive at (0,48.26) angle=270\\n    Pin 19 (PERp2) \\u2014 type: input at (-25.4,7.62) angle=0\\n    Pin 20 (NC) \\u2014 type: no_connect at (22.86,2.54) angle=180\\n    Pin 21 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 22 (NC) \\u2014 type: no_connect at (22.86,5.08) angle=180\\n    Pin 23 (PETn2) \\u2014 type: output at (-25.4,10.16) angle=0\\n    Pin 24 (NC) \\u2014 type: no_connect at (22.86,7.62) angle=180\\n    Pin 25 (PETp2) \\u2014 type: output at (-25.4,12.7) angle=0\\n    Pin 26 (NC) \\u2014 type: no_connect at (22.86,10.16) angle=180\\n    Pin 27 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 28 (NC) \\u2014 type: no_connect at (22.86,12.7) angle=180\\n    Pin 29 (PERn1) \\u2014 type: input at (-25.4,15.24) angle=0\\n    Pin 30 (NC) \\u2014 type: no_connect at (22.86,15.24) angle=180\\n    Pin 31 (PERp1) \\u2014 type: input at (-25.4,17.78) angle=0\\n    Pin 32 (NC) \\u2014 type: no_connect at (22.86,17.78) angle=180\\n    Pin 33 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 34 (NC) \\u2014 type: no_connect at (22.86,20.32) angle=180\\n    Pin 35 (PETn1) \\u2014 type: output at (-25.4,20.32) angle=0\\n    Pin 36 (NC) \\u2014 type: no_connect at (22.86,22.86) angle=180\\n    Pin 37 (PETp1) \\u2014 type: output at (-25.4,22.86) angle=0\\n    Pin 38 (DEVSLP) \\u2014 type: output at (-25.4,-22.86) angle=0\\n    Pin 39 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 40 (NC) \\u2014 type: no_connect at (22.86,25.4) angle=180\\n    Pin 41 (PERn0/SATA-B+) \\u2014 type: input at (-25.4,25.4) angle=0\\n    Pin 42 (NC) \\u2014 type: no_connect at (22.86,27.94) angle=180\\n    Pin 43 (PERp0/SATA-B-) \\u2014 type: input at (-25.4,27.94) angle=0\\n    Pin 44 (NC) \\u2014 type: no_connect at (22.86,30.48) angle=180\\n    Pin 45 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 46 (NC) \\u2014 type: no_connect at (22.86,33.02) angle=180\\n    Pin 47 (PETn0/SATA-A-) \\u2014 type: output at (-25.4,30.48) angle=0\\n    Pin 48 (NC) \\u2014 type: no_connect at (22.86,35.56) angle=180\\n    Pin 49 (PETp0/SATA-A+) \\u2014 type: output at (-25.4,33.02) angle=0\\n    Pin 50 (~{PERST}) \\u2014 type: output at (-25.4,43.18) angle=0\\n    Pin 51 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 52 (~{CLKREQ}) \\u2014 type: bidirectional at (-25.4,40.64) angle=0\\n    Pin 53 (REFCLKn) \\u2014 type: output at (-25.4,-38.1) angle=0\\n    Pin 54 (~{PEWAKE}) \\u2014 type: bidirectional at (-25.4,38.1) angle=0\\n    Pin 55 (REFCLKp) \\u2014 type: output at (-25.4,-35.56) angle=0\\n    Pin 56 (NC) \\u2014 type: no_connect at (22.86,38.1) angle=180\\n    Pin 57 (GND) \\u2014 type: passive at (0,-48.26) angle=90\\n    Pin 58 (NC) \\u2014 type: no_connect at (22.86,40.64) angle=180\\n    Pin 67 (NC) \\u2014 type: no_connect a"
+  },
+  {
+   "name": "batch_add_and_connect",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+    "components": [
+     {
+      "symbol": "Connector:Bus_M.2_Socket_M",
+      "reference": "J1",
+      "value": "M.2 M-key card edge",
+      "footprint": "Connector_PCBEdge:M.2_2242-xx-M",
+      "position": {
+       "x": 66.04,
+       "y": 71.12
+      },
+      "nets": {
+       "1": "GND",
+       "2": "M2_3V3",
+       "5": "RX3_N",
+       "7": "RX3_P",
+       "11": "TX3_N",
+       "13": "TX3_P",
+       "17": "RX2_N",
+       "19": "RX2_P",
+       "23": "TX2_N",
+       "25": "TX2_P",
+       "29": "RX1_N",
+       "31": "RX1_P",
+       "35": "TX1_N",
+       "37": "TX1_P",
+       "41": "RX0_N",
+       "43": "RX0_P",
+       "47": "TX0_N",
+       "49": "TX0_P",
+       "50": "M2_PERST_N",
+       "52": "M2_CLKREQ_N",
+       "53": "M2_REFCLK_N",
+       "54": "M2_WAKE_N",
+       "55": "M2_REFCLK_P"
+      }
+     },
+     {
+      "symbol": "b25_connectors:OCuLink_x4_Module",
+      "reference": "J2",
+      "value": "OCuLink x4",
+      "position": {
+       "x": 220.98,
+       "y": 66.04
+      },
+      "nets": {
+       "A1": "RX_ACT_3V3",
+       "A2": "GND",
+       "A3": "RX0_P",
+       "A4": "RX0_N",
+       "A5": "GND",
+       "A6": "RX1_P",
+       "A7": "RX1_N",
+       "A8": "GND",
+       "A10": "CWAKE",
+       "A11": "GND",
+       "A12": "VSP1",
+       "A13": "VSP2",
+       "A14": "GND",
+       "A15": "RX2_P",
+       "A16": "RX2_N",
+       "A17": "GND",
+       "A18": "RX3_P",
+       "A19": "RX3_N",
+       "A20": "GND",
+       "B2": "GND",
+       "B3": "TX0_P",
+       "B4": "TX0_N",
+       "B5": "GND",
+       "B6": "TX1_P",
+       "B7": "TX1_N",
+       "B8": "GND",
+       "B10": "OCU_SDA",
+       "B11": "GND",
+       "B12": "OCU_PERST",
+       "B13": "OCU_CPRSNT",
+       "B14": "GND",
+       "B15": "TX2_P",
+       "B16": "TX2_N",
+       "B17": "GND",
+       "B18": "TX3_P",
+       "B19": "TX3_N",
+       "B20": "GND",
+       "B21": "TX_ACT_3V3",
+       "SH": "GND"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R1",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 33.02,
+       "y": 139.7
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_3V3",
+       "2": "RX_ACT_3V3"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R2",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 33.02,
+       "y": 156.21
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_3V3",
+       "2": "TX_ACT_3V3"
+      }
+     },
+     {
+      "symbol": "Device:C",
+      "reference": "C1",
+      "value": "100nF 10V X7R",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "position": {
+       "x": 63.5,
+       "y": 139.7
+      },
+      "nets": {
+       "1": "RX_ACT_3V3",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Device:C",
+      "reference": "C2",
+      "value": "100nF 10V X7R",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "position": {
+       "x": 63.5,
+       "y": 156.21
+      },
+      "nets": {
+       "1": "TX_ACT_3V3",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R3",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 112.52,
+       "y": 137.16
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_REFCLK_N",
+       "2": "VSP1"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R4",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 112.52,
+       "y": 149.86
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_REFCLK_P",
+       "2": "VSP2"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R5",
+      "value": "0R DNP",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 112.52,
+       "y": 162.56
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_REFCLK_N",
+       "2": "OCU_PERST"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R6",
+      "value": "0R DNP",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 112.52,
+       "y": 175.26
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_REFCLK_P",
+       "2": "OCU_CPRSNT"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R7",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 167.64,
+       "y": 137.16
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_PERST_N",
+       "2": "OCU_PERST"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R8",
+      "value": "0R DNP",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 167.64,
+       "y": 149.86
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_PERST_N",
+       "2": "VSP1"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R9",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 167.64,
+       "y": 162.56
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_WAKE_N",
+       "2": "CWAKE"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R10",
+      "value": "0R DNP",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 167.64,
+       "y": 175.26
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "CWAKE",
+       "2": "OCU_SDA"
+      }
+     },
+     {
+      "symbol": "Device:R",
+      "reference": "R11",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "position": {
+       "x": 112.52,
+       "y": 187.96
+      },
+      "rotation": 90,
+      "nets": {
+       "1": "M2_CLKREQ_N",
+       "2": "GND"
+      }
+     },
+     {
+      "symbol": "Connector:TestPoint",
+      "reference": "TP1",
+      "value": "PERST",
+      "footprint": "TestPoint:TestPoint_Pad_1.0x1.0mm",
+      "position": {
+       "x": 232.41,
+       "y": 134.62
+      },
+      "nets": {
+       "1": "OCU_PERST"
+      }
+     },
+     {
+      "symbol": "Connector:TestPoint",
+      "reference": "TP2",
+      "value": "CWAKE",
+      "footprint": "TestPoint:TestPoint_Pad_1.0x1.0mm",
+      "position": {
+       "x": 232.41,
+       "y": 150.0
+      },
+      "nets": {
+       "1": "CWAKE"
+      }
+     },
+     {
+      "symbol": "Connector:TestPoint",
+      "reference": "TP3",
+      "value": "CPRSNT",
+      "footprint": "TestPoint:TestPoint_Pad_1.0x1.0mm",
+      "position": {
+       "x": 232.41,
+       "y": 165.1
+      },
+      "nets": {
+       "1": "OCU_CPRSNT"
+      }
+     },
+     {
+      "symbol": "power:PWR_FLAG",
+      "reference": "#FLG01",
+      "position": {
+       "x": 20.32,
+       "y": 114.3
+      },
+      "nets": {
+       "1": "M2_3V3"
+      }
+     },
+     {
+      "symbol": "power:PWR_FLAG",
+      "reference": "#FLG02",
+      "position": {
+       "x": 20.32,
+       "y": 124.46
+      },
+      "nets": {
+       "1": "GND"
+      }
+     }
+    ]
+   },
+   "is_error": false,
+   "seconds": 18.65,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Placed 20 component(s), connected 93 pin(s)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "batch_add_no_connects",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+    "pins": [
+     {
+      "componentRef": "J1",
+      "pinName": "10"
+     },
+     {
+      "componentRef": "J1",
+      "pinName": "38"
+     },
+     {
+      "componentRef": "J1",
+      "pinName": "68"
+     },
+     {
+      "componentRef": "J1",
+      "pinName": "69"
+     },
+     {
+      "componentRef": "J2",
+      "pinName": "A9"
+     },
+     {
+      "componentRef": "J2",
+      "pinName": "A21"
+     },
+     {
+      "componentRef": "J2",
+      "pinName": "B1"
+     },
+     {
+      "componentRef": "J2",
+      "pinName": "B9"
+     }
+    ]
+   },
+   "is_error": false,
+   "seconds": 1.58,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Placed 8 no-connect marker(s), 0 failed\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "set_library_table_uri",
+   "arguments": {
+    "projectPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_pro",
+    "tableType": "symbol",
+    "libraryName": "b25_connectors",
+    "uri": "${KIPRJMOD}/b25_connectors.kicad_sym"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"message\\\": \\\"'b25_connectors' now points at ${KIPRJMOD}/b25_connectors.kicad_sym\\\",\\n  \\\"tablePath\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/sym-lib-table\\\",\\n  \\\"tableType\\\": \\\"symbol\\\",\\n  \\\"dryRun\\\": false,\\n  \\\"backup\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/.mcp-backups/sym-lib-table.20261124-165521-567\\\",\\n  \\\"libraryName\\\": \\\"b25_connectors\\\",\\n  \\\"previousUri\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25_connectors.kicad_sym\\\",\\n  \\\"uri\\\": \\\"${KIPRJMOD}/b25_connectors.kicad_sym\\\",\\n  \\\"resolvedPath\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25_connectors.kicad_sym\\\",\\n  \\\"exists\\\": true,\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "generate_netlist",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.33,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"=== Netlist for /home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch ===\\n\\nComponents (18):\\n  C1: 100nF 10V X7R (Capacitor_SMD:C_0603_1608Metric)\\n  C2: 100nF 10V X7R (Capacitor_SMD:C_0603_1608Metric)\\n  J1: M.2 M-key card edge (Connector_PCBEdge:M.2_2242-xx-M)\\n  J2: OCuLink x4 (No footprint)\\n  R1: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R2: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R3: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R4: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R5: 0R DNP (Resistor_SMD:R_0603_1608Metric)\\n  R6: 0R DNP (Resistor_SMD:R_0603_1608Metric)\\n  R7: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R8: 0R DNP (Resistor_SMD:R_0603_1608Metric)\\n  R9: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R10: 0R DNP (Resistor_SMD:R_0603_1608Metric)\\n  R11: 0R (Resistor_SMD:R_0603_1608Metric)\\n  TP1: PERST (TestPoint:TestPoint_Pad_1.0x1.0mm)\\n  TP2: CWAKE (TestPoint:TestPoint_Pad_1.0x1.0mm)\\n  TP3: CPRSNT (TestPoint:TestPoint_Pad_1.0x1.0mm)\\n\\nNets (58):\\n  /CWAKE: J2/A10, R10/1, R9/2, TP2/1\\n  /GND: C1/2, C2/2, J1/1, J1/15, J1/21, J1/27, J1/3, J1/33, J1/39, J1/45, J1/51, J1/57, J1/71, J1/73, J1/75, J1/9, J2/A11, J2/A14, J2/A17, J2/A2, J2/A20, J2/A5, J2/A8, J2/B11, J2/B14, J2/B17, J2/B2, J2/B20, J2/B5, J2/B8, J2/SH, R11/2\\n  /M2_3V3: J1/12, J1/14, J1/16, J1/18, J1/2, J1/4, J1/70, J1/72, J1/74, R1/1, R2/1\\n  /M2_CLKREQ_N: J1/52, R11/1\\n  /M2_PERST_N: J1/50, R7/1, R8/1\\n  /M2_REFCLK_N: J1/53, R3/1, R5/1\\n  /M2_REFCLK_P: J1/55, R4/1, R6/1\\n  /M2_WAKE_N: J1/54, R9/1\\n  /OCU_CPRSNT: J2/B13, R6/2, TP3/1\\n  /OCU_PERST: J2/B12, R5/2, R7/2, TP1/1\\n  /OCU_SDA: J2/B10, R10/2\\n  /RX0_N: J1/41, J2/A4\\n  /RX0_P: J1/43, J2/A3\\n  /RX1_N: J1/29, J2/A7\\n  /RX1_P: J1/31, J2/A6\\n  /RX2_N: J1/17, J2/A16\\n  /RX2_P: J1/19, J2/A15\\n  /RX3_N: J1/5, J2/A19\\n  /RX3_P: J1/7, J2/A18\\n  /RX_ACT_3V3: C1/1, J2/A1, R1/2\\n  /TX0_N: J1/47, J2/B4\\n  /TX0_P: J1/49, J2/B3\\n  /TX1_N: J1/35, J2/B7\\n  /TX1_P: J1/37, J2/B6\\n  /TX2_N: J1/23, J2/B16\\n  /TX2_P: J1/25, J2/B15\\n  /TX3_N: J1/11, J2/B19\\n  /TX3_P: J1/13, J2/B18\\n  /TX_ACT_3V3: C2/1, J2/B21, R2/2\\n  /VSP1: J2/A12, R3/2, R8/2\\n  /VSP2: J2/A13, R4/2\\n  unconnected-(J1-DAS/~{DSS}/~{LED1}-Pad10): J1/10\\n  unconnected-(J1-DEVSLP-Pad38): J1/38\\n  unconnected-(J1-NC-Pad6): J1/6\\n  unconnected-(J1-NC-Pad8): J1/8\\n  unconnected-(J1-NC-Pad20): J1/20\\n  unconnected-(J1-NC-Pad22): J1/22\\n  unconnected-(J1-NC-Pad24): J1/24\\n  unconnected-(J1-NC-Pad26): J1/26\\n  unconnected-(J1-NC-Pad28): J1/28\\n  unconnected-(J1-NC-Pad30): J1/30\\n  unconnected-(J1-NC-Pad32): J1/32\\n  unconnected-(J1-NC-Pad34): J1/34\\n  unconnected-(J1-NC-Pad36): J1/36\\n  unconnected-(J1-NC-Pad40): J1/40\\n  unconnected-(J1-NC-Pad42): J1/42\\n  unconnected-(J1-NC-Pad44): J1/44\\n  unconnected-(J1-NC-Pad46): J1/46\\n  unconnected-(J1-NC-Pad48): J1/48\\n  unconnected-(J1-NC-Pad56): J1/56\\n  unconnected-(J1-NC-Pad58): J1/58\\n  unconnected-(J1-NC-Pad67): J1/67\\n  unconnected-(J1-PEDET-Pad69): J1/69\\n  unconnected-(J1-SUSCLK-Pad68): J1/68\\n  unconnected-(J2-5V_UNPOWERED-PadA21): J2/A21\\n  unconnected-(J2-5V_UNPOWERED-PadB1): J2/B1\\n  unconnected-(J2-SCL-PadB9): J2/B9\\n  unconnected-(J2-UNUSED-PadA9): J2/A9\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "batch_edit_schematic_components",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+    "components": {
+     "R1": {
+      "properties": {
+       "Assembly": "POPULATE - RX activity supply",
+       "Notes": "Choose 0 ohm link with adequate current rating for cable load"
+      }
+     },
+     "R2": {
+      "properties": {
+       "Assembly": "POPULATE - TX activity supply",
+       "Notes": "Choose 0 ohm link with adequate current rating for cable load"
+      }
+     },
+     "R3": {
+      "properties": {
+       "Assembly": "DEFAULT POPULATE; mutually exclusive with R5 and R8"
+      }
+     },
+     "R4": {
+      "properties": {
+       "Assembly": "DEFAULT POPULATE; mutually exclusive with R6"
+      }
+     },
+     "R5": {
+      "properties": {
+       "Assembly": "DNP alternate; mutually exclusive with R3 and R7"
+      }
+     },
+     "R6": {
+      "properties": {
+       "Assembly": "DNP alternate; mutually exclusive with R4"
+      }
+     },
+     "R7": {
+      "properties": {
+       "Assembly": "DEFAULT POPULATE; mutually exclusive with R5 and R8"
+      }
+     },
+     "R8": {
+      "properties": {
+       "Assembly": "DNP alternate; mutually exclusive with R3 and R7"
+      }
+     },
+     "R9": {
+      "properties": {
+       "Assembly": "DEFAULT POPULATE; M.2 wake to CWAKE"
+      }
+     },
+     "R10": {
+      "properties": {
+       "Assembly": "DNP alternate; connects CWAKE to B10 SDA, use only when compatible"
+      }
+     },
+     "R11": {
+      "properties": {
+       "Assembly": "POPULATE; forces CLKREQ low"
+      }
+     },
+     "C1": {
+      "properties": {
+       "Voltage": "10V",
+       "Dielectric": "X7R",
+       "Assembly": "POPULATE"
+      }
+     },
+     "C2": {
+      "properties": {
+       "Voltage": "10V",
+       "Dielectric": "X7R",
+       "Assembly": "POPULATE"
+      }
+     },
+     "J2": {
+      "properties": {
+       "Notes": "Custom symbol from request; select and verify connector part and footprint against datasheet; shield pad SH"
+      }
+     }
+    }
+   },
+   "is_error": false,
+   "seconds": 0.06,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Updated 14, 0 error(s).\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "add_schematic_text",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+    "text": "STUFFING: default R3,R4,R7,R9; DNP R5,R6,R8,R10.\nAlternate R5,R6,R8: DNP R3,R4,R7. R10 only if B10 is not used as SDA.\nNever fit R3+R8 or R5+R7: these short REFCLK- to PERST#.\nR1,R2,R11 fitted. A21/B1 5V unpowered. Check role, clock and cable compatibility.",
+    "position": [
+     104.14,
+     9
+    ],
+    "fontSize": 1.1
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Added text 'STUFFING: default R3,R4,R7,R9; DNP R5,R6,R8,R10.\\nAlternate R5,R6,R8: DNP R3,R4,R7. R10 only if B10 is not used as SDA.\\nNever fit R3+R8 or R5+R7: these short REFCLK- to PERST#.\\nR1,R2,R11 fitted. A21/B1 5V unpowered. Check role, clock and cable compatibility.' at (104.14, 9)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "run_erc",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 1.64,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"ERC result: 1 violation(s)\\n  Errors: 0  Warnings: 1  Info: 0\\n\\n1. [warning] Symbol 'OCuLink_x4_Module' doesn't match copy in library 'b25_connectors' @ (220.98, 66.04)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "validate_schematic",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.31,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"valid\\\": true,\\n  \\\"path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch\\\",\\n  \\\"message\\\": \\\"b25.kicad_sch is valid\\\",\\n  \\\"errorCount\\\": 0,\\n  \\\"warningCount\\\": 0,\\n  \\\"issues\\\": [],\\n  \\\"kicadCli\\\": {\\n    \\\"ran\\\": true,\\n    \\\"ok\\\": true,\\n    \\\"exitCode\\\": 0,\\n    \\\"output\\\": \\\"Successfully saved schematic file using the latest format\\\"\\n  },\\n  \\\"componentCount\\\": 20,\\n  \\\"semanticChecksRan\\\": true,\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_schematic_nets",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.68,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Nets (31):\\n  CWAKE [4 pin(s)]: J2/A10, R9/2, R10/1, TP2/1\\n  GND [33 pin(s)]: J1/1, J1/3, J1/9, J1/15, J1/21, J1/27, J1/33, J1/39, J1/45, J1/51, J1/57, J1/71, J1/73, J1/75, J2/A2, J2/A5, J2/A8, J2/A11, J2/A14, J2/A17, J2/A20, J2/B2, J2/B5, J2/B8, J2/B11, J2/B14, J2/B17, J2/B20, J2/SH, C1/2, C2/2, R11/2\\n  M2_3V3 [12 pin(s)]: J1/2, J1/4, J1/12, J1/14, J1/16, J1/18, J1/70, J1/72, J1/74, R1/1, R2/1\\n  M2_CLKREQ_N [2 pin(s)]: J1/52, R11/1\\n  M2_PERST_N [3 pin(s)]: J1/50, R7/1, R8/1\\n  M2_REFCLK_N [3 pin(s)]: J1/53, R3/1, R5/1\\n  M2_REFCLK_P [3 pin(s)]: J1/55, R4/1, R6/1\\n  M2_WAKE_N [2 pin(s)]: J1/54, R9/1\\n  OCU_CPRSNT [3 pin(s)]: J2/B13, R6/2, TP3/1\\n  OCU_PERST [4 pin(s)]: J2/B12, R5/2, R7/2, TP1/1\\n  OCU_SDA [2 pin(s)]: J2/B10, R10/2\\n  RX0_N [2 pin(s)]: J1/41, J2/A4\\n  RX0_P [2 pin(s)]: J1/43, J2/A3\\n  RX1_N [2 pin(s)]: J1/29, J2/A7\\n  RX1_P [2 pin(s)]: J1/31, J2/A6\\n  RX2_N [2 pin(s)]: J1/17, J2/A16\\n  RX2_P [2 pin(s)]: J1/19, J2/A15\\n  RX3_N [2 pin(s)]: J1/5, J2/A19\\n  RX3_P [2 pin(s)]: J1/7, J2/A18\\n  RX_ACT_3V3 [3 pin(s)]: J2/A1, R1/2, C1/1\\n  TX0_N [2 pin(s)]: J1/47, J2/B4\\n  TX0_P [2 pin(s)]: J1/49, J2/B3\\n  TX1_N [2 pin(s)]: J1/35, J2/B7\\n  TX1_P [2 pin(s)]: J1/37, J2/B6\\n  TX2_N [2 pin(s)]: J1/23, J2/B16\\n  TX2_P [2 pin(s)]: J1/25, J2/B15\\n  TX3_N [2 pin(s)]: J1/11, J2/B19\\n  TX3_P [2 pin(s)]: J1/13, J2/B18\\n  TX_ACT_3V3 [3 pin(s)]: J2/B21, R2/2, C2/1\\n  VSP1 [3 pin(s)]: J2/A12, R3/2, R8/2\\n  VSP2 [2 pin(s)]: J2/A13, R4/2\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "find_overlapping_elements",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 overlap(s):\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_floating_labels",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.37,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"No floating labels found.\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "find_wires_crossing_symbols",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Found 0 wire(s) crossing symbols:\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "update_symbol_from_library",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+    "libraryName": "b25_connectors",
+    "symbols": [
+     "OCuLink_x4_Module"
+    ]
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Updated 1 schematic(s): 1 symbol(s) updated, 0 injected, 0 skipped, 0 mirror block(s) restored\\n  /home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch: 1 updated\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "run_erc",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 1.63,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"ERC result: 1 violation(s)\\n  Errors: 0  Warnings: 1  Info: 0\\n\\n1. [warning] Symbol 'OCuLink_x4_Module' doesn't match copy in library 'b25_connectors' @ (220.98, 66.04)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "validate_schematic",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.32,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"success\\\": true,\\n  \\\"valid\\\": true,\\n  \\\"path\\\": \\\"/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch\\\",\\n  \\\"message\\\": \\\"b25.kicad_sch is valid\\\",\\n  \\\"errorCount\\\": 0,\\n  \\\"warningCount\\\": 0,\\n  \\\"issues\\\": [],\\n  \\\"kicadCli\\\": {\\n    \\\"ran\\\": true,\\n    \\\"ok\\\": true,\\n    \\\"exitCode\\\": 0,\\n    \\\"output\\\": \\\"Successfully saved schematic file using the latest format\\\"\\n  },\\n  \\\"componentCount\\\": 20,\\n  \\\"semanticChecksRan\\\": true,\\n  \\\"_backend\\\": \\\"swig\\\",\\n  \\\"_realtime\\\": false\\n}\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "generate_netlist",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.3,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"=== Netlist for /home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch ===\\n\\nComponents (18):\\n  C1: 100nF 10V X7R (Capacitor_SMD:C_0603_1608Metric)\\n  C2: 100nF 10V X7R (Capacitor_SMD:C_0603_1608Metric)\\n  J1: M.2 M-key card edge (Connector_PCBEdge:M.2_2242-xx-M)\\n  J2: OCuLink x4 (No footprint)\\n  R1: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R2: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R3: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R4: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R5: 0R DNP (Resistor_SMD:R_0603_1608Metric)\\n  R6: 0R DNP (Resistor_SMD:R_0603_1608Metric)\\n  R7: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R8: 0R DNP (Resistor_SMD:R_0603_1608Metric)\\n  R9: 0R (Resistor_SMD:R_0603_1608Metric)\\n  R10: 0R DNP (Resistor_SMD:R_0603_1608Metric)\\n  R11: 0R (Resistor_SMD:R_0603_1608Metric)\\n  TP1: PERST (TestPoint:TestPoint_Pad_1.0x1.0mm)\\n  TP2: CWAKE (TestPoint:TestPoint_Pad_1.0x1.0mm)\\n  TP3: CPRSNT (TestPoint:TestPoint_Pad_1.0x1.0mm)\\n\\nNets (58):\\n  /CWAKE: J2/A10, R10/1, R9/2, TP2/1\\n  /GND: C1/2, C2/2, J1/1, J1/15, J1/21, J1/27, J1/3, J1/33, J1/39, J1/45, J1/51, J1/57, J1/71, J1/73, J1/75, J1/9, J2/A11, J2/A14, J2/A17, J2/A2, J2/A20, J2/A5, J2/A8, J2/B11, J2/B14, J2/B17, J2/B2, J2/B20, J2/B5, J2/B8, J2/SH, R11/2\\n  /M2_3V3: J1/12, J1/14, J1/16, J1/18, J1/2, J1/4, J1/70, J1/72, J1/74, R1/1, R2/1\\n  /M2_CLKREQ_N: J1/52, R11/1\\n  /M2_PERST_N: J1/50, R7/1, R8/1\\n  /M2_REFCLK_N: J1/53, R3/1, R5/1\\n  /M2_REFCLK_P: J1/55, R4/1, R6/1\\n  /M2_WAKE_N: J1/54, R9/1\\n  /OCU_CPRSNT: J2/B13, R6/2, TP3/1\\n  /OCU_PERST: J2/B12, R5/2, R7/2, TP1/1\\n  /OCU_SDA: J2/B10, R10/2\\n  /RX0_N: J1/41, J2/A4\\n  /RX0_P: J1/43, J2/A3\\n  /RX1_N: J1/29, J2/A7\\n  /RX1_P: J1/31, J2/A6\\n  /RX2_N: J1/17, J2/A16\\n  /RX2_P: J1/19, J2/A15\\n  /RX3_N: J1/5, J2/A19\\n  /RX3_P: J1/7, J2/A18\\n  /RX_ACT_3V3: C1/1, J2/A1, R1/2\\n  /TX0_N: J1/47, J2/B4\\n  /TX0_P: J1/49, J2/B3\\n  /TX1_N: J1/35, J2/B7\\n  /TX1_P: J1/37, J2/B6\\n  /TX2_N: J1/23, J2/B16\\n  /TX2_P: J1/25, J2/B15\\n  /TX3_N: J1/11, J2/B19\\n  /TX3_P: J1/13, J2/B18\\n  /TX_ACT_3V3: C2/1, J2/B21, R2/2\\n  /VSP1: J2/A12, R3/2, R8/2\\n  /VSP2: J2/A13, R4/2\\n  unconnected-(J1-DAS/~{DSS}/~{LED1}-Pad10): J1/10\\n  unconnected-(J1-DEVSLP-Pad38): J1/38\\n  unconnected-(J1-NC-Pad6): J1/6\\n  unconnected-(J1-NC-Pad8): J1/8\\n  unconnected-(J1-NC-Pad20): J1/20\\n  unconnected-(J1-NC-Pad22): J1/22\\n  unconnected-(J1-NC-Pad24): J1/24\\n  unconnected-(J1-NC-Pad26): J1/26\\n  unconnected-(J1-NC-Pad28): J1/28\\n  unconnected-(J1-NC-Pad30): J1/30\\n  unconnected-(J1-NC-Pad32): J1/32\\n  unconnected-(J1-NC-Pad34): J1/34\\n  unconnected-(J1-NC-Pad36): J1/36\\n  unconnected-(J1-NC-Pad40): J1/40\\n  unconnected-(J1-NC-Pad42): J1/42\\n  unconnected-(J1-NC-Pad44): J1/44\\n  unconnected-(J1-NC-Pad46): J1/46\\n  unconnected-(J1-NC-Pad48): J1/48\\n  unconnected-(J1-NC-Pad56): J1/56\\n  unconnected-(J1-NC-Pad58): J1/58\\n  unconnected-(J1-NC-Pad67): J1/67\\n  unconnected-(J1-PEDET-Pad69): J1/69\\n  unconnected-(J1-SUSCLK-Pad68): J1/68\\n  unconnected-(J2-5V_UNPOWERED-PadA21): J2/A21\\n  unconnected-(J2-5V_UNPOWERED-PadB1): J2/B1\\n  unconnected-(J2-SCL-PadB9): J2/B9\\n  unconnected-(J2-UNUSED-PadA9): J2/A9\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "lint_offgrid",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch"
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"No off-grid geometry (grid 1.27 mm)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_schematic_view",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+    "width": 1600,
+    "height": 1100
+   },
+   "is_error": false,
+   "seconds": 0.59,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"image\", \"data\": \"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"
+  },
+  {
+   "name": "get_schematic_component",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+    "reference": "J2"
+   },
+   "is_error": false,
+   "seconds": 0.01,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Component J2 at (220.98, 66.04, angle=0\\u00b0)\\nFields:\\n  Reference: \\\"J2\\\" @ (220.98, 38.1, angle=0\\u00b0)\\n  Value: \\\"OCuLink x4\\\" @ (220.98, 99.06, angle=0\\u00b0)\\n  Footprint: \\\"\\\" @ (220.98, 60.96, angle=0\\u00b0)\\n  Datasheet: \\\"\\\" @ (220.98, 58.42, angle=0\\u00b0)\\n  Description: \\\"OCuLink x4 module interface per supplied contact assignment; verify against selected physical connector\\\" @ (220.98, 55.88, angle=0\\u00b0)\\n  Notes: \\\"Custom symbol from request; select and verify connector part and footprint against datasheet; shield pad SH\\\" @ (220.98, 66.04, angle=0\\u00b0)\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "get_symbol_info",
+   "arguments": {
+    "symbol": "b25_connectors:OCuLink_x4_Module",
+    "projectPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_pro"
+   },
+   "is_error": false,
+   "seconds": 0.0,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Failed to get symbol info: Symbol not found: b25_connectors:OCuLink_x4_Module\", \"annotations\": null, \"meta\": null}]}"
+  },
+  {
+   "name": "list_schematic_components",
+   "arguments": {
+    "schematicPath": "/home/modernmariner/Projects/Agentic AI for Circuit Design/EDA_Agent/eval/output/b25/run8/b25.kicad_sch",
+    "filter": {
+     "referencePrefix": "J"
+    }
+   },
+   "is_error": false,
+   "seconds": 0.2,
+   "result": "{\"is_error\": false, \"result\": [{\"type\": \"text\", \"text\": \"Components (2):\\n  J1: Connector:Bus_M.2_Socket_M = \\\"M.2 M-key card edge\\\" at (66.04, 71.12) rot=0\\u00b0 [67 pins]\\n  J2: b25_connectors:OCuLink_x4_Module = \\\"OCuLink x4\\\" at (220.98, 66.04) rot=0\\u00b0 [43 pins]\", \"annotations\": null, \"meta\": null}]}"
+  }
+ ],
+ "model_calls": [
+  {
+   "seconds": 6.37,
+   "input_tokens": 16082,
+   "cached_input_tokens": 0,
+   "output_tokens": 321
+  },
+  {
+   "seconds": 3.9,
+   "input_tokens": 16852,
+   "cached_input_tokens": 16079,
+   "output_tokens": 177
+  },
+  {
+   "seconds": 26.32,
+   "input_tokens": 19876,
+   "cached_input_tokens": 16849,
+   "output_tokens": 2188
+  },
+  {
+   "seconds": 5.49,
+   "input_tokens": 23437,
+   "cached_input_tokens": 19873,
+   "output_tokens": 261
+  },
+  {
+   "seconds": 25.91,
+   "input_tokens": 26241,
+   "cached_input_tokens": 23434,
+   "output_tokens": 2045
+  },
+  {
+   "seconds": 8.36,
+   "input_tokens": 28341,
+   "cached_input_tokens": 26238,
+   "output_tokens": 417
+  },
+  {
+   "seconds": 8.73,
+   "input_tokens": 30918,
+   "cached_input_tokens": 28338,
+   "output_tokens": 539
+  },
+  {
+   "seconds": 6.83,
+   "input_tokens": 31511,
+   "cached_input_tokens": 30915,
+   "output_tokens": 303
+  },
+  {
+   "seconds": 5.42,
+   "input_tokens": 31976,
+   "cached_input_tokens": 31508,
+   "output_tokens": 332
+  },
+  {
+   "seconds": 4.17,
+   "input_tokens": 33724,
+   "cached_input_tokens": 31973,
+   "output_tokens": 163
+  },
+  {
+   "seconds": 5.93,
+   "input_tokens": 33998,
+   "cached_input_tokens": 33721,
+   "output_tokens": 277
+  },
+  {
+   "seconds": 4.98,
+   "input_tokens": 41783,
+   "cached_input_tokens": 33995,
+   "output_tokens": 252
+  },
+  {
+   "seconds": 12.55,
+   "input_tokens": 42498,
+   "cached_input_tokens": 41780,
+   "output_tokens": 627
+  }
+ ],
+ "cleared_results": 0,
+ "tools_offered": [
+  "add_library_symbol_property",
+  "add_no_connect",
+  "add_schematic_component",
+  "add_schematic_net_label",
+  "add_schematic_text",
+  "add_schematic_wire",
+  "add_symbol_property",
+  "annotate_schematic",
+  "autoplace_schematic_fields",
+  "batch_add_and_connect",
+  "batch_add_components",
+  "batch_add_no_connects",
+  "batch_connect",
+  "batch_edit_schematic_components",
+  "batch_list_symbol_pins",
+  "batch_set_schematic_property_positions",
+  "connect_passthrough",
+  "connect_to_net",
+  "create_project",
+  "create_schematic",
+  "create_symbol",
+  "delete_schematic_component",
+  "delete_schematic_net_label",
+  "delete_schematic_wire",
+  "delete_symbol",
+  "edit_schematic_component",
+  "export_schematic_pdf",
+  "export_schematic_svg",
+  "export_symbol",
+  "find_duplicate_symbols",
+  "find_orphaned_wires",
+  "find_overlapping_elements",
+  "find_wires_crossing_symbols",
+  "generate_netlist",
+  "get_elements_in_region",
+  "get_footprint_info",
+  "get_net_at_point",
+  "get_net_connections",
+  "get_project_info",
+  "get_schematic_component",
+  "get_schematic_pin_locations",
+  "get_schematic_view",
+  "get_schematic_view_region",
+  "get_symbol_info",
+  "get_wire_connections",
+  "import_symbol",
+  "lint_offgrid",
+  "lint_schematic_cosmetic",
+  "list_floating_labels",
+  "list_footprint_libraries",
+  "list_libraries",
+  "list_library_footprints",
+  "list_library_symbols",
+  "list_library_table",
+  "list_project_files",
+  "list_schematic_components",
+  "list_schematic_labels",
+  "list_schematic_nets",
+  "list_schematic_texts",
+  "list_schematic_wires",
+  "list_symbol_libraries",
+  "list_symbol_pins",
+  "list_symbols_in_library",
+  "move_schematic_component",
+  "move_schematic_net_label",
+  "open_project",
+  "read_project_file",
+  "register_footprint_library",
+  "register_symbol_library",
+  "remove_library_table_entry",
+  "remove_schematic_component_property",
+  "rename_symbol",
+  "repair_flat_symbols",
+  "replace_instance_lib_ids",
+  "replace_schematic_component",
+  "rotate_schematic_component",
+  "run_erc",
+  "save_project",
+  "search_footprints",
+  "search_symbols",
+  "set_library_table_uri",
+  "set_schematic_component_property",
+  "set_schematic_property_position",
+  "set_symbol_pin_type",
+  "snap_to_grid",
+  "suggest_schematic_declutter",
+  "update_symbol_from_library",
+  "validate_schematic",
+  "validate_symbol_library"
+ ],
+ "task_id": "b25"
+}
