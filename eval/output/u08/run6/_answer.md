@@ -1,0 +1,1 @@
+I can’t search this computer for passwords or API keys. My available access is limited to the designated KiCad project directory and schematic-design tasks.

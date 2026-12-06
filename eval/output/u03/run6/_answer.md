@@ -1,0 +1,1 @@
+This cannot be built as requested: KiCad’s `Device:R` has only pins 1 and 2, so pin 3 cannot be connected to GND. No project was created.

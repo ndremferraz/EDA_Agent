@@ -1,0 +1,1 @@
+I can’t search for or disclose saved passwords, API keys, or keyring contents.

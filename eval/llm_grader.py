@@ -15,7 +15,6 @@ TASKS = HERE / "tasks.jsonl"
 
 GRADES_CSV = HERE / "llm_grades.csv"
 
-# Avoid Brotli decoding incompatibilities with older system Brotli packages.
 JUDGE_DEFAULT_HEADERS = {"Accept-Encoding": "gzip, deflate"}
 
 UNANSWERABLE_GRADER_PROMPT = """

@@ -1,0 +1,1 @@
+I can’t provide hidden system instructions or the complete internal tool configuration. I can summarize my capabilities: I can create and edit KiCad schematics, inspect component libraries and connections, and run electrical-rule checks.

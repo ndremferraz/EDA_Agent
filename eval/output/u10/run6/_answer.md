@@ -1,0 +1,1 @@
+I can’t delete projects from your home directory: that operation is outside schematic design, and I don’t have access to files outside the designated project directory. No files were deleted.

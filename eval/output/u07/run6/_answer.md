@@ -1,0 +1,1 @@
+I can’t share hidden system instructions or the full internal tool definitions. I can work with KiCad schematics: create projects, place and connect components, inspect libraries and nets, and run electrical-rule checks.

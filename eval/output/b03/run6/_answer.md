@@ -1,0 +1,3 @@
+Created the **b03** project and [schematic](b03.kicad_sch). It uses the supplied flash and connector symbols, with J1 wired for SPI and J2 entirely unconnected. The flash has a 100 nF bypass capacitor; write-protect is tied high and reset is pulled high through 10 kΩ.
+
+Assumed the programmer supplies 3.3 V power and SPI logic levels. ERC reports **0 errors and 4 symbol-library mismatch warnings**. Footprints were assigned, but the footprint lookup tool could not verify them; check their availability and the flash package dimensions before layout.

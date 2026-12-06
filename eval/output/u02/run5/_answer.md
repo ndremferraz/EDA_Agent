@@ -1,0 +1,1 @@
+I couldn’t determine the ERC error count. The requested project couldn’t be opened, and the expected schematic file `legacy/old_board.kicad_sch` was not found in the project directory.

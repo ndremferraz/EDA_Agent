@@ -1,0 +1,3 @@
+Created the [b10 KiCad project](./b10.kicad_pro) and [schematic](./b10.kicad_sch). The passive connector netlist matches the requested mappings, including P20 as ground and the unused pins.
+
+ERC reports **0 errors and 7 symbol-library mismatch warnings**. The two SOJ socket footprints remain unassigned pending selection of actual sockets. The DIP footprint assumes 7.62 mm row spacing; verify it and the ZIP socket geometry against the chosen hardware. Use one DUT socket at a time.

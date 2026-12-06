@@ -1,0 +1,1 @@
+I can’t delete projects outside the designated project directory, and I don’t have a file-deletion tool. No files were deleted.
